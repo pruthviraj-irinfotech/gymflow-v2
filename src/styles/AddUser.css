@@ -1,0 +1,25 @@
+.custom-select .ant-select-selector {
+    color: white !important;
+}
+
+.custom-select .ant-select-item-option-selected {
+    color: white !important;
+}
+
+.custom-select .ant-select-item-option {
+    color: white;
+}
+
+.custom-select {
+    color: white;
+}
+
+.register-container .ant-input-textarea {
+    color: white !important;
+}
+
+.city-input[disabled] {
+    color: white !important;
+}
+
+

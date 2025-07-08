@@ -1,0 +1,190 @@
+.members-container {
+  /* background-image: url('../assets/imgbg.jpg'); */
+
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 100%;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: "Oswald", sans-serif !important;
+}
+
+.search-bar-container {
+  display: flex;
+  align-items: center; /* Aligns h1 and input in the same line */
+  width: 60%; /* Width of the search bar container */
+  margin: 20px auto; /* Center align and add bottom margin */
+  position: relative;
+  left: 444px; /* Move the search bar 40px to the right */
+}
+
+.search-bar-container h1 {
+  font-size: 24px;
+  margin-right: 20px; /* Space between h1 and input */
+  color: white !important; /* Match the text color */
+}
+
+.search-bar input {
+  padding: 8px 12px;
+  font-size: 16px; /* Reduced font size for the input */
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 100%; /* Adjusts to the remaining space */
+  opacity: 0.5; /* Make input transparent */
+  color: white !important; /* Ensure text color is white */
+}
+
+.members-table {
+  width: 60%;
+  margin: 30px auto;
+  border-collapse: separate; /* Use separate borders to enable spacing */
+  border-spacing: 0 10px; /* Adds spacing between header and body */
+  background-color: rgba(50, 50, 50, 0.1);
+  color: white;
+  font-size: 14px !important;
+}
+
+.members-header {
+  background-color: #8b4513;
+}
+
+.header-row th {
+  padding: 20px;
+  text-align: left;
+  color: white !important; /* Ensure text color is white */
+}
+
+.members-body tr {
+  background-color: rgba(50, 50, 50, 0.5);
+}
+
+.members-body td {
+  padding: 10px;
+  text-align: left;
+  color: white !important; /* Ensure text color is white */
+}
+
+/* renew button css */
+
+.renew-button,
+.notify-button {
+  padding: 5px;
+  margin: 5px 0;
+  width: 90px; /* Button width */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+  display: block;
+  font-size: 14px !important;
+}
+
+.renew-button {
+  background-color: #e96f35;
+  color: white !important; /* Ensure text color is white */
+}
+
+.notify-button {
+  background-color: #4d4d4d;
+  color: white !important; /* Ensure text color is white */
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal container */
+.modal-container {
+  background-color: #5c2f24;
+  border-radius: 10px;
+  padding: 20px;
+  width: 900px;
+  height: 600px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modal header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Close modal button */
+.close-modal {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 27px;
+  cursor: pointer;
+  position: absolute;
+  right: 60px;
+}
+
+/* Dropdown buttons */
+.dropdown-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.dropdown-button {
+  background-color: #7b4b3a;
+  border: 2px solid #d8bfa2;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Payment button */
+.payment-button {
+  background-color: #7b4b3a;
+  border: 2px solid #d8bfa2;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  position: absolute;
+  bottom: 80px;
+  left: 100px;
+}
+
+/* Renew Now button */
+.renew-now-button {
+  background-color: #e96f35;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  position: absolute;
+  bottom: 40px;
+  right: 150px;
+}
+
+.section-gap {
+  margin-bottom: 10px;
+}
+
+.current-membership,
+.upgrade,
+.downgrade {
+  margin-bottom: 10px;
+}

@@ -1,0 +1,1434 @@
+body {
+  font-family: "Oswald", sans-serif;
+}
+/* SideMenu css starts*/
+
+.logo-title {
+  height: 120px;
+  color: #e96f35;
+  padding: 10px;
+  display: flex;
+  font-size: 16px;
+  /* margin-left: 4px; */
+}
+
+.logo-gym {
+  border-radius: 50px;
+  position: relative;
+  top: -40px;
+  left: 40px;
+  z-index: 1;
+  border: 5px solid white;
+}
+
+.ant-layout-sider {
+  border-top-right-radius: 80px;
+  border-bottom-right-radius: 60px;
+  background: #7c4633 !important;
+  margin-top: 40px;
+  margin-bottom: 50px;
+  /* max-width: 245px !important;
+  min-width: 245px !important; */
+  max-width: 260px !important;
+  min-width: 260px !important;
+}
+
+.ant-card-body {
+  /* padding-top: 5px;
+  padding-bottom: 5px; */
+}
+
+.ant-layout-sider-trigger {
+  border-bottom-right-radius: 80px;
+  background: #7c4633 !important;
+  display: none;
+}
+
+.ant-menu-root {
+  background: #7c4633 !important;
+  font-size: 20px !important;
+}
+
+.ant-menu-item {
+  color: white !important;
+  /* border-bottom: 0.5px solid red; */
+  border-bottom: 1px solid brown;
+  border-radius: 0px !important;
+}
+.ant-menu-item-selected {
+  /* background-color: rgb(94, 26, 26) !important; */
+  background-color: #7c4633 !important;
+  color: yellow !important;
+}
+
+.ant-menu-item:last-child {
+  position: absolute !important;
+  bottom: 0px !important;
+  border-bottom: none !important;
+}
+/* SideMenu css ends*/
+
+/* Dashboard css starts*/
+
+.dashboard-container p,
+.dashboard-container div,
+.dashboard-container span {
+  font-size: 16px;
+}
+
+.block-heading {
+  font-size: 18px !important;
+  color: #e96f35;
+}
+.cards {
+  height: 40px;
+  background-color: #7c4633;
+  height: 75px;
+  border-radius: 10px;
+  color: white;
+  justify-content: center !important; /* Centers content horizontally */
+  align-items: center !important; /* Centers content vertically */
+}
+
+.card-container {
+  gap: 20px;
+  text-align: center;
+
+  /* margin-left: 80px;
+  margin-right: 80px; */
+}
+
+/* Report.css */
+.report-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* padding-left: 10px;
+  padding-right: 50px; */
+  /* height: 100vh; */
+  flex-direction: column;
+  /* align-items: flex-start; */
+  color: white;
+  /* margin-left: -50px; */
+}
+
+.report-gutter-row {
+  padding-top: 15px;
+  /* margin-right: 30px; */
+}
+
+.chart-block {
+  /* background-color: rgba(0, 0, 255, 0.1); Blue transparent background */
+  background-color: #c0a7a770;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); /* Shadow effect */
+  margin-top: 20px;
+}
+
+.chart-wrapper {
+  position: relative; /* Position for the chart */
+}
+
+.color-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: 0 5px;
+}
+
+.brown {
+  background-color: brown;
+}
+
+.yellow {
+  background-color: yellow;
+}
+
+.antiquewhite {
+  background-color: #f6e0d8;
+}
+
+.color-dots {
+  display: flex;
+  flex-direction: column; /* Display dots vertically */
+  align-items: center; /* Center alignment */
+}
+
+.dot-container {
+  display: flex;
+  align-items: center; /* Align dots and labels horizontally */
+  width: 100%;
+  gap: 20px;
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 5px; /* Add margin between dots and labels */
+}
+
+.label {
+  margin-right: 10px; /* Add margin between dots and labels */
+}
+
+.revenue-block {
+  margin-top: 20px; /* Add space between color dots and revenue block */
+  margin-left: 14px;
+}
+
+.revenue-block span {
+  display: block; /* Display each label on a new line */
+}
+
+.pie-chart {
+  margin-top: 10px; /* Space between the report heading and the pie chart */
+}
+
+/* Report.css ends */
+
+.ant-card .pending-block {
+  background-color: #f6e0d8 !important;
+}
+.pending-block {
+  /* background-color: #f6e0d8 !important; */
+  display: flex;
+}
+
+.ant-card {
+  background-color: #f6e0d8;
+  /* margin-bottom: 20px; */
+}
+.pending-renewal-container {
+  margin-top: 15px;
+  
+}
+/* PendingRenewal.css start */
+
+.card-pending {
+  flex: 1 1 0;
+  gap: 20px;
+}
+
+.pending-action {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+.btn-renew {
+  /* align-items: flex-end; */
+  /* margin-top: auto; */
+  width: 100px;
+  width: 120px;
+  height: 40px;
+}
+
+.pending-gutter-row {
+  padding-top: 15px;
+  /* padding-left: 15px !important; */
+  overflow: auto !important;
+}
+
+.pending-renewal-container .ant-card-body {
+  /* display: flex; */
+  overflow-y: auto;
+  max-height: 150px;
+}
+
+/* PendingRenewal.css ends */
+
+/* Recent payment.css starts */
+.payment-container{
+  width: 100%;
+}
+.recent-gutter-row .payment-container {
+  /* padding-top: 15px;
+  background-color: transparent;
+  background-image: url(/public/assets/athletic-person.jpg) !important;
+  background-position: center !important;
+  position: relative;
+  background-attachment: fixed !important;
+  overflow: hidden;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-size: contain;
+  background-position: center; */
+  /* opacity: 0.1; */
+  /* color: white !important;
+  background-color: rgba(255, 255, 255, 0.1); */
+}
+
+/* .recent-payment-container {
+  padding-top: 15px;
+  background-color: transparent;
+  background-image: url(/public/assets/athletic-person-exercising-working-out.png) !important;
+  background-position: center !important;
+  position: relative; */
+/* background-attachment: fixed !important; */
+/* overflow: hidden;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-size: contain;
+  background-position: center;
+  opacity: 0;
+
+  animation: slideInFromBottom 0.5s forwards;
+} */
+
+.recent-payment-container {
+  padding-top: 15px;
+  background-color: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.recent-payment-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("/public/assets/athletic-person-exercising-working-out.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0;
+  animation: slideInFromBottom 0.5s forwards; /* Slide-in animation */
+}
+
+.payment-container {
+  padding-top: 10px !important;
+  margin-top: 5px;
+}
+
+.payment-container .ant-card {
+  background-color: #c0a7a770 !important;
+  border-color: #c0a7a770 !important;
+  color: white !important;
+  border-color: none;
+}
+
+.recent-gutter-row {
+  /* margin-top: 10px; */
+}
+
+.user-header {
+  color: #e96f35;
+  display: flex;
+}
+
+.card-header {
+  color: #e96f35;
+  margin-bottom: 0px;
+}
+
+.card-header.tips {
+  text-align: left !important;
+}
+
+.card-header {
+  text-align: left !important;
+}
+
+/* .card-header-content-number-content {
+  font-size: 28px !important;
+} */
+
+.ant-col .card-header-content {
+  position: relative;
+  /* top: 50%; */
+  /* -webkit-transform: translateY(-50%); */
+  /* -ms-transform: translateY(-50%); */
+  /* transform: translateY(-50%); */
+  font-size: 28px !important;
+  margin-bottom: 10px !important;
+  margin-top: 15px;
+}
+
+.tips .card-header-content {
+  /* margin-bottom: 10px !important; */
+  /* margin-top: 15px !important; */
+  font-size: 16px !important;
+}
+
+.headers-container {
+  display: flex;
+  justify-content: space-around;
+  margin-right: 400px;
+}
+
+.notify-block {
+  display: flex;
+  padding-right: 60px;
+}
+
+.notifyBtn {
+  cursor: pointer;
+}
+
+.payment-content-block {
+  display: flex;
+}
+
+.payment-user-data-block {
+  flex: 1 1;
+}
+
+.payment-amount-block div {
+  font-size: 22px !important;
+}
+
+.block-heading.report {
+  margin-left: 36px;
+
+}
+
+.card-header-block.tips {
+  padding: 20px;
+  padding-top: 4px;
+  margin-top: 15px;
+}
+
+.main-layout {
+  background: none;
+}
+
+#myChart {
+  width: 250px !important;
+}
+
+.report-explain-block {
+  width: 280px;
+}
+
+.ant-popover:has(.logo-pop-content) {
+  top: 90px !important;
+  left: 220px !important;
+}
+
+.popover-content:has(.logo-pop-content) {
+  width: 200px;
+  text-align: center;
+  background-color: #7c4633;
+  border-color: #7c4633 !important;
+}
+
+.popover-content div:has(.logo-pop-content) {
+  padding: 0px;
+  background-color: #7c4633;
+  border-color: #7c4633 !important;
+  color: white !important;
+}
+
+.popover-item:hover {
+  color: yellow !important;
+  cursor: pointer;
+}
+
+.margin {
+  background-color: yellow;
+  /* border-color: yellow; */
+  border-color: yellow;
+}
+
+.ant-popover-inner:has(.logo-pop-content) {
+  background-color: #7c4633 !important;
+  padding: 10px; /* Optional: Add padding to the content */
+  box-shadow: 5px 0 10px rgba(0, 0, 0, 0.2),
+    /* Shadow to the right */ -5px 0 10px rgba(0, 0, 0, 0.2),
+    /* Shadow to the left */ 0 5px 10px rgba(0, 0, 0, 0.2),
+    /* Shadow to the bottom */ 0 -5px 10px rgba(0, 0, 0, 0.2); /* Shadow to the top */
+  border-radius: 4px; /* Optional: Add border radius for rounded corners */
+  border: 1px solid brown;
+  width: 150px;
+}
+
+.ant-popover-inner {
+  background-color: white;
+  padding: 10px; /* Optional: Add padding to the content */
+  /* width: 360px;
+  height: 160px; */
+  box-shadow: 5px 0 10px rgba(0, 0, 0, 0.2),
+    /* Shadow to the right */ -5px 0 10px rgba(0, 0, 0, 0.2),
+    /* Shadow to the left */ 0 5px 10px rgba(0, 0, 0, 0.2),
+    /* Shadow to the bottom */ 0 -5px 10px rgba(0, 0, 0, 0.2); /* Shadow to the top */
+  border-radius: 4px; /* Optional: Add border radius for rounded corners */
+  border: 1px solid white;
+}
+
+.ant-popover-arrow:before {
+  background-color: white !important;
+}
+
+.athletic-img {
+  height: 100px !important;
+  width: 100px;
+  opacity: 0;
+
+  animation: slideInFromBottom 0.5s forwards; /* Slide-in animation */
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* .recent-payment-container {
+  background-image: url(/public/assets/athletic-person.jpg);
+} */
+
+/* Adduser css */
+.personal-info-container .ant-form-item,
+.membership-info-container .ant-form-item{
+  width: calc(100% - 12px);
+}
+
+.personal-info-container .ant-form-item-control-input-content,
+.membership-info-container .ant-form-item-control-input-content {
+  width: 100%;
+  display: flex;
+  /* justify-content: space-evenly; */
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.personal-info-container .ant-form-item,
+.membership-info-container .ant-form-item{
+  /* display: inline-block; */
+  width: calc(100% - 12px);
+}
+
+.contact-info-container .ant-form-item-control-input-content {
+  /* width: 100%; */
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.contact-info-container .ant-form-item-control-input-content .ant-form-item {
+  width: calc(20% - 0px);
+}
+
+.checkbox-add {
+  width: calc(100% - 0px) !important;
+}
+
+.break {
+  flex-basis: 100%;
+  height: 0;
+}
+.physical-info-container .ant-form-item-control-input-content {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.heading {
+  color: white;
+  font-size: 18px;
+}
+
+.ant-form-item .ant-form-item-label > label {
+  color: #e96f35;
+}
+
+/* adduser css ends */
+/* payments css starts */
+
+.user-data-table .ant-table-thead th {
+  color: #ffffff !important;
+  background-color: #7c4633 !important;
+}
+
+.user-data-table .ant-table-pagination th {
+  color: #ffffff !important;
+  background-color: #7c4633 !important;
+}
+
+.ant-spin-container .ant-table-pagination ul {
+  background-color: #7c4633 !important;
+}
+
+.user-data-table .ant-table-tbody tr {
+  background-color: #c0a7a770;
+  color: white;
+}
+
+.user-data-table .ant-table-tbody tr:hover td {
+  background-color: #c0a7a770 !important;
+  color: white !important;
+}
+
+.search-box {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 5px; /* Add some space below the search box */
+  width: 100%; /* Make it responsive */
+}
+
+.search-input {
+  /* padding: 8px 16px 8px 8px; */
+  border: 2px solid #7c4633;
+  border-radius: 4px;
+  outline: none;
+  width: 15%;
+  /* float: right; */
+  background-color: #c0a7a770 !important;
+}
+
+.search-input:focus {
+  border-color: #7c4633;
+  float: right;
+}
+
+.search-icon {
+  /* position: absolute; 
+  right: 10px;
+  top: 50%; */
+  transform: translateY(30%);
+  width: 20px;
+  /* height: 20px; */
+  /* float: right; */
+  pointer-events: none;
+  margin-left: 5px;
+}
+
+.search-box {
+  text-align: right;
+}
+
+.name-dropdown {
+  margin-left: 10px;
+  /* min-width: 200px; */
+  border: 2px solid #7c4633;
+  background-color: #c0a7a770 !important;
+  border-radius: 8px;
+  /* border-radius: 700px !important; */
+  /* float: right; */
+}
+
+.name-dropdown .ant-select-selector {
+  border-color: #7c4633 !important;
+  background-color: #c0a7a770 !important;
+}
+
+.custom-pagination .ant-pagination {
+  background-color: #7c4633 !important;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.ant-layout-content {
+  color: white;
+}
+
+/* Optional: Style the selected item */
+.ant-select-item-option-selected {
+  background-color: #ffccf5 !important; /* Background color for selected item */
+  color: #7c4633; /* Text color for selected item */
+}
+
+/* Custom padding beside the label */
+.label-padding .ant-form-item-label {
+  padding-left: 20px; /* Adjust the padding as needed */
+}
+/* Custom border-radius for the h1 tag */
+.custom-h1 {
+  border-radius: 10px; /* Adjust the radius as needed */
+  background-color: #7c4633;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.user-data-table .ant-table-pagination,
+.paymentreport-table-block .ant-table-pagination {
+  background-color: #7c4633;
+}
+
+.ant-pagination-item-link {
+  color: white !important;
+}
+
+.user-data-table.ant-table-wrapper table,
+.paymentreport-table-block.ant-table-wrapper table {
+  border-spacing: 0 5px !important;
+}
+
+/* Remove border spacing for the expanded rows */
+.user-data-table.ant-table-wrapper table tr.ant-table-expanded-row {
+  position: relative;
+  top: -5px;
+}
+
+.user-data-table.ant-table-wrapper .ant-table-pagination.ant-pagination,
+.paymentreport-table-block.ant-table-wrapper
+  .ant-table-pagination.ant-pagination {
+  margin: 0 0 16px 0;
+  border-bottom-right-radius: 5px;
+  border-bottom-left-radius: 5px;
+  padding: 5px;
+}
+
+.user-data-table.ant-table-wrapper td.ant-table-column-sort {
+  background-color: #c0a7a770;
+}
+
+.user-data-table .ant-table-column-sorter {
+  color: white;
+}
+
+.user-data-table.ant-table-wrapper .ant-table-column-sorter-down.active,
+.user-data-table.ant-table-wrapper .ant-table-column-sorter-up.active {
+  color: whitesmoke;
+}
+
+.user-data-table .ant-menu-item-selected {
+  background-color: white !important;
+  color: #7c4633 !important;
+}
+
+.ant-menu-dark > .ant-menu .ant-menu-item-selected {
+  background-color: white !important;
+  color: #7c4633 !important;
+}
+
+.ant-pagination .ant-pagination-item-active {
+  background-color: #c0a7a770;
+  color: #7c4633;
+}
+
+.action-btn-edit-icon,
+.action-btn-delete-icon {
+  cursor: pointer;
+}
+
+.ant-pagination .ant-pagination-item-active a {
+  color: #7c4633;
+}
+
+.ant-dropdown-menu-item-active {
+  background-color: #ff23003b !important;
+}
+
+/* Style the date-info div */
+.date-info {
+  font-family: Arial, sans-serif;
+  text-align: left;
+  padding-left: 5px;
+}
+
+/* Style the month and year spans */
+.month,
+.year {
+  display: inline-block;
+  position: relative;
+  padding-left: 25px; /* Space for the dot */
+  font-size: 10px; /* Adjust font size as needed */
+}
+
+/* Add a brown dot before the month */
+.month::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px; /* Size of the dot */
+  height: 15px; /* Size of the dot */
+  background-color: brown; /* Color of the dot */
+  border-radius: 50%; /* Make the dot circular */
+}
+
+/* Add a yellow dot before the year */
+.year::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px; /* Size of the dot */
+  height: 15px; /* Size of the dot */
+  background-color: yellow; /* Color of the dot */
+  border-radius: 50%; /* Make the dot circular */
+}
+
+/* payments css ends */
+
+.ant-input-outlined,
+.ant-picker-outlined {
+  background: #c0a7a770 !important;
+  border-color: #c0a7a770 !important;
+  color: white;
+  /* margin-right: 500px; */
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  border-color: transparent;
+}
+
+.ant-select-outlined:not(.ant-select-customize-input) .ant-select-selector {
+  border: 1px solid #c0a7a770 !important;
+  background: #c0a7a770 !important;
+}
+
+.ant-checkbox-wrapper {
+  color: white;
+}
+
+/* .ant-table-wrapper .ant-table-row-expand-icon-cell .ant-table-row-expand-icon {
+  display: none;
+} */
+
+.date-picker-container {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px auto;
+  width: 50%;
+  background-color: transparent;
+  /* background: rgba(
+    255,
+    255,
+    255,
+    0.9
+  ); */
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+}
+
+.date-picker label {
+  margin-right: 10px;
+}
+
+.ant-table-row-expand-icon {
+  color: #baaaaa00 !important;
+  background: #c0a7a700 !important;
+  border: 0px solid #c0a7a770 !important;
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 5px;
+}
+
+.brown-text {
+  color: #7c4633;
+}
+
+.container {
+  background-color: white;
+  padding: 20px;
+  padding-top: 0px;
+  border-radius: 10px;
+  max-width: 360px; /* Set your desired width here */
+  margin: 0 auto; /* This will center the container */
+}
+
+.ant-checkbox-wrapper {
+  color: orange; /* Change this to your desired color */
+}
+
+.yellow-text {
+  color: yellow;
+  justify-content: flex-end;
+  display: flex;
+  margin-top: 0px;
+}
+
+.custom-hr {
+  border: 0;
+  height: 1px;
+  background-color: orange; /* Change this to your desired color */
+}
+
+.ant-checkbox-checked .ant-checkbox-inner {
+  background-color: orange; /* Background color when checked */
+  border-color: orange; /* Border color when checked */
+}
+
+.payment-page-block .ant-table {
+  background: none !important;
+}
+
+.ant-table-row:has(.pinned-icon) {
+  background-color: #d2c8c8b8 !important;
+}
+
+/* payment report page css starts */
+.transaction-table {
+  width: 80%;
+  margin: 20px auto;
+  background-color: rgba(50, 50, 50, 0.5);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.transaction-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.transaction-list {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.transaction-list th,
+.transaction-list td {
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #ffffff;
+}
+
+.transaction-list th {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.transaction-list td {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.transaction-list tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* payment report page css ends */
+
+/* / config css starts */
+
+.configuration-container {
+  margin-top: 50px;
+}
+
+/* / config css ends */
+
+/*membershipcss*/
+.membership-block {
+  /* background: url('/path/to/your/background/image.jpg') no-repeat center center; */
+  background-size: cover;
+  padding: 20px;
+  color: white;
+}
+
+.membership-block .membership-card {
+  /* background-color: rgba(0, 0, 0, 0.7); */
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  margin-right: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.membership-block .membership-info {
+  flex: 1;
+  margin-right: 20px;
+}
+
+.membership-block .membership-buttons {
+  display: flex;
+  flex-direction: column;
+}
+
+.membership-block .membership-buttons button {
+  margin-bottom: 10px;
+}
+
+.ant-btn-primary {
+}
+
+.membership-info table tr {
+  text-align: left;
+}
+
+/* membershipcss */
+
+/* payment reporrt :start */
+.paymentreport-table-block .ant-table-thead > tr > th {
+  background-color: #7c4633;
+  color: white;
+}
+
+.paymentreport-table-block .ant-table {
+  background-color: #c0a7a770;
+  color: white;
+  border-bottom-right-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.paymentreport-table-block .ant-table-wrapper table {
+  border-spacing: 0 5px !important;
+}
+
+.payment-btn-color {
+  background-color: #e96f35;
+}
+
+.paymentreport-table-block .ant-table {
+  background: none !important;
+}
+
+.paymentreport-table-block .ant-table-row {
+  background-color: #c0a7a770;
+  color: white;
+}
+
+.paymentreport-table-block table {
+  border-spacing: 0 5px !important;
+}
+
+.paymentreport-block .payment-chart-row {
+  background-color: #c0a7a770;
+  color: white;
+  border-radius: 15px !important;
+  margin-bottom: 15px;
+}
+
+.area-chart {
+  height: 300px !important;
+  width: 800px !important;
+  margin: auto;
+}
+
+.payment-chart-heading {
+  position: relative;
+  top: 10px;
+  left: 10px;
+}
+
+.date-info {
+  margin-top: 20px;
+  border-radius: 5px;
+  background-color: #c0a7a770;
+}
+
+.payment-filter-row {
+  margin-bottom: 10px;
+}
+/* paymentreport end */
+
+.sort-menu-btn {
+  float: right;
+}
+
+/* add category css starts */
+.app-container {
+  width: 450px;
+  height: 350px;
+  margin: 50px auto;
+  background-color: #7c4633; /* Adjust the color as per your image */
+  padding: 20px;
+  border-radius: 8px;
+  color: white;
+}
+
+.category-form {
+  text-align: center;
+}
+
+.category-form input {
+  width: 80%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 4px;
+}
+
+.category-form button {
+  padding: 10px 20px;
+  background-color: #ff6a00; /* Button color */
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+}
+
+.category-list table {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.category-list th,
+.category-list td {
+  text-align: left;
+  padding: 10px;
+}
+
+.delete-button {
+  background-color: red;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  color: white;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: darkred;
+}
+
+/* add category css ends */
+
+/* menu css starts*/
+.menu-sorting {
+  width: 250px;
+  background-color: #5b2e17;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  background-color: #8b4f2e;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  cursor: grab;
+}
+
+.menu-item:last-child {
+  margin-bottom: 0;
+}
+
+.menu-icon {
+  margin-right: 10px;
+  font-size: 1.5em;
+}
+
+.menu-item:hover {
+  background-color: #a0653e;
+}
+
+/* menu css ends*/
+
+.drag-sorting-table tr.drop-over-downward td {
+  border-bottom: 2px dashed green;
+}
+
+.drag-sorting-table tr.drop-over-upward td {
+  border-top: 2px dashed green;
+}
+
+.menu-sorting-container {
+  position: relative;
+  /* left: -350px; */
+  z-index: 9999;
+  top: 300px;
+}
+
+.configuration-row {
+  background-color: #7c4633;
+}
+.menu-sorting-block {
+  background-color: #7c4633c3;
+  border-radius: 5px !important;
+}
+.menu-sorting-block .ant-table-thead > tr > th {
+  background-color: #7c4633;
+  color: white;
+}
+
+.menu-sorting-block .ant-table {
+  background-color: #7c4633;
+  color: white;
+  border-bottom-right-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.menu-sorting-block .ant-table-wrapper table {
+  border-spacing: 0 5px !important;
+}
+
+.payment-btn-color {
+  background-color: #e96f35;
+}
+
+.menu-sorting-block .ant-table {
+  background: none !important;
+}
+
+.menu-sorting-block .ant-table-row {
+  background-color: #7c4633;
+  color: white;
+}
+
+.menu-sorting-block table {
+  border-spacing: 0 5px !important;
+}
+
+/*members*/
+.members-container {
+  /* background-image: url('../assets/imgbg.jpg'); */
+
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 100%;
+  /* height: 100vh; */
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: "Oswald", sans-serif !important;
+}
+
+.search-bar-container {
+  display: flex;
+  align-items: center; /* Aligns h1 and input in the same line */
+  width: 80%; /* Width of the search bar container */
+  margin: 20px auto; /* Center align and add bottom margin */
+  position: relative;
+  left: 40px; /* Move the search bar 40px to the right */
+}
+
+.search-bar-container h1 {
+  font-size: 24px;
+  margin-right: 20px; /* Space between h1 and input */
+  color: white !important; /* Match the text color */
+}
+
+.search-bar input {
+  padding: 8px 12px;
+  font-size: 16px; /* Reduced font size for the input */
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 100%; /* Adjusts to the remaining space */
+  opacity: 0.5; /* Make input transparent */
+  color: white !important; /* Ensure text color is white */
+}
+
+.members-table {
+  width: 80%;
+  margin: 30px auto;
+  border-collapse: separate; /* Use separate borders to enable spacing */
+  border-spacing: 0 10px; /* Adds spacing between header and body */
+  background-color: rgba(50, 50, 50, 0.1);
+  color: white;
+  font-size: 14px !important;
+}
+
+.members-header {
+  background-color: #8b4513;
+}
+
+.header-row th {
+  padding: 20px;
+  text-align: left;
+  color: white !important; /* Ensure text color is white */
+}
+
+.members-body tr {
+  background-color: rgba(50, 50, 50, 0.5);
+}
+
+.members-body td {
+  padding: 10px;
+  text-align: left;
+  color: white !important;
+}
+
+/* renew button css */
+
+.renew-button,
+.notify-button {
+  /* padding: 5px; */
+  margin: 5px 0;
+  width: 90px; /* Button width */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+  display: block;
+  font-size: 14px !important;
+}
+
+.renew-button {
+  background-color: #e96f35;
+  color: white !important;
+}
+
+.notify-button {
+  background-color: #4d4d4d;
+  color: white !important;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal container */
+.modal-container {
+  background-color: #5c2f24;
+  border-radius: 10px;
+  padding: 20px;
+  width: 900px;
+  height: 600px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modal header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Close modal button */
+.close-modal {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 27px;
+  cursor: pointer;
+  position: absolute;
+  right: 60px;
+}
+
+/* Dropdown buttons */
+.dropdown-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.dropdown-button {
+  background-color: #7b4b3a;
+  border: 2px solid #d8bfa2;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Payment button */
+.payment-button {
+  background-color: #7b4b3a;
+  border: 2px solid #d8bfa2;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  position: absolute;
+  bottom: 80px;
+  left: 100px;
+}
+
+/* Renew Now button */
+.renew-now-button {
+  background-color: #e96f35;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  position: absolute;
+  bottom: 40px;
+  right: 150px;
+}
+
+.section-gap {
+  margin-bottom: 10px;
+}
+
+.current-membership,
+.upgrade,
+.downgrade {
+  margin-bottom: 10px;
+}
+
+/*members css ends*/
+
+/*Login css starts*/
+.login-form {
+  /* margin-top: 200px; */
+}
+
+.login-form-block {
+  text-align: center;
+  background-color: #7c46338c;
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 150px;
+}
+
+.login-gym-logo {
+  border-radius: 100px;
+  /* position: relative; */
+  top: -40px;
+  left: 40px;
+  z-index: 1;
+  border: 5px solid white;
+}
+
+.login-submit {
+  background-color: rgba(255, 255, 0, 0.332);
+  color: white;
+}
+
+.sendOtp-btn {
+  color: darkgreen;
+  background-color: white;
+}
+
+.google-login {
+  display: flex;
+  gap: 50px;
+}
+
+.nsm7Bb-HzV7m-LgbsSe {
+  width: 235px !important;
+}
+/*Login css ends*/
+
+.checkout-container {
+  margin-left: 350px;
+}
+.dashboard-row{
+  height: 75vh;
+}

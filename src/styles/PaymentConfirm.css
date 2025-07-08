@@ -1,0 +1,13 @@
+.modal{
+    background-color: black;
+    color: white;
+    height:500px;
+    padding: 20px;
+}
+
+.modal-content
+{
+    display: flex;
+    flex-direction: column;
+
+}

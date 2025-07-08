@@ -1,0 +1,197 @@
+.md2 .ant-modal-content {
+    background-color: #4e342e;
+
+}
+
+.n1 {
+    /* border: 2px solid black; */
+    display: flex;
+    outline: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 15px;
+    background-color: rgb(148, 101, 84);
+}
+
+#n1 {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
+
+
+.container {
+    /* border: 2px solid black; */
+}
+
+.select1 {
+    background-color: rgb(148, 101, 84);
+}
+
+.select2 {
+    background-color: #A17464;
+}
+
+.main2 {
+    /* min-height: 577px;
+    min-width: 697px; */
+
+}
+
+/* Default styles for the dropdown */
+select {
+    /* border: 1px solid #ccc; */
+    background-color: rgb(148, 101, 84);
+    color: white;
+    padding: 5px;
+    border-radius: 4px;
+    /* transition: all 0.3s ease; */
+}
+
+
+.dropdown-active {
+    border-color: yellow;
+    background-color: #B69082;
+    color: #BF9672;
+    outline: none;
+}
+
+.dropdown-active:hover {
+    color: orange;
+}
+
+.ant-modal-content {
+    background-color: #7c4633;
+    color: white;
+
+}
+
+.ant-modal-content label,
+.ant-modal-content select,
+.ant-modal-content textarea {
+    color: white;
+
+}
+
+
+select {
+    background-color: #B69082;
+    /* Background color of the select button */
+    color: yellow;
+    /* Text color of the select button */
+    padding: 5px;
+    border-radius: 4px;
+    border: none;
+    /* Optional: remove the default border */
+}
+
+select option {
+    /* Background color of the dropdown options */
+    color: black;
+    /* Text color of the options */
+}
+
+select option:hover {
+
+    background-color: rgb(148, 101, 84);
+
+}
+
+
+
+.r1,
+.r2 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1;
+    /* Make them flexibly occupy the same size */
+    /* width: 100%; */
+    /* Ensure they match the parent's width */
+    /* min-height: 50px; */
+    /* Set a minimum height if needed */
+    box-sizing: border-box;
+    /* Include padding and border in size */
+}
+
+.middle {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-around;
+}
+
+.r2 select {
+    display: flex;
+    justify-content: start;
+}
+.container-first,.n1,#n2{
+    background-color: #7C4633 !important;
+}
+
+#n2 {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-direction: column !important;
+    padding-right: 65px;
+}
+
+#cn {
+    display: flex;
+    flex-direction: column;
+}
+
+#n3 {
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+margin-left: 35px;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+
+
+}
+
+.expire-label {
+    display: flex;
+    text-align: start;
+    padding-left: 80px;
+}
+
+.btn-notify {
+    background-color: #E96F35;
+    border-radius: 15px;
+    width: 70px;
+    height: 30px;
+    outline: none;
+    border: none;
+}
+
+.btn-n {
+    display: flex;
+    align-items: flex-end;
+    justify-content: end;
+    gap: 5px;
+}
+
+.additional-note-input {
+    color: white;
+    background-color: rgb(148, 101, 84);
+    border-radius: 15px;
+    border: 1px solid #B69083;
+    outline: none;
+    width: 200px;
+}

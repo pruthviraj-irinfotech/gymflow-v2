@@ -1,0 +1,138 @@
+import React, { useState, useEffect } from "react";
+import { message, Col, Row, Switch, Form } from "antd";
+import { UserOutlined } from "@ant-design/icons";
+import "../styles/theme.css";
+import MenuSorting from "./MenuSorting1";
+
+const initialData = [
+  {
+    key: "1",
+    name: "John Brown",
+    age: 32,
+    address: "New York No. 1 Lake Park",
+  },
+  {
+    key: "2",
+    name: "Jim Green",
+    age: 42,
+    address: "London No. 1 Lake Park",
+  },
+  {
+    key: "3",
+    name: "Joe Black",
+    age: 32,
+    address: "Sidney No. 1 Lake Park",
+  },
+];
+
+const Configuration = ({
+  config,
+  setConfig,
+  menuItems,
+  updateMenuItemsOrder,
+}) => {
+  useEffect(() => {
+    console.log("Config state updated: ", config);
+  }, [config]);
+
+  const handleToggle = (name, checked) => {
+    setConfig((prevConfig) => {
+      const newConfig = { ...prevConfig, [name]: checked };
+      // Handle the toggling logic for different switches here
+      return newConfig;
+    });
+  };
+
+  const handleMenuClick = (e) => {
+    message.info("Click on menu item.");
+    console.log("click", e);
+  };
+
+  const items = [
+    {
+      label: "1st menu item",
+      key: "1",
+      icon: <UserOutlined />,
+    },
+  ];
+
+  const menuProps = {
+    items,
+    onClick: handleMenuClick,
+  };
+
+  const renderSwitch = (name, disabled = false) => (
+    <Switch
+      checked={config[name]}
+      onChange={(checked) => handleToggle(name, checked)}
+      disabled={disabled}
+      checkedChildren=""
+      unCheckedChildren=""
+      style={{
+        margin: "0 5px",
+        backgroundColor: config[name] ? "#ff6600" : "#fff",
+        borderColor: config[name] ? "#ff6600" : "#d9d9d9",
+        color: config[name] ? "#fff" : "#000",
+      }}
+    />
+  );
+
+  return (
+    <div className="configuration-container">
+      <Row gutter={1} className="configuration-row">
+        <Col className="gutter-row" span={0}></Col>
+        <Col className="gutter-row" span={16}>
+          <div
+            className="config-block"
+            style={{
+              backgroundColor: "#7c4633",
+              padding: "20px",
+              color: "white",
+            }}
+          >
+            <h1>Configuration</h1>
+            <Form layout="horizontal">
+              {/* Render all the Form.Item blocks here */}
+              <Form.Item label="Dashboard">
+                {renderSwitch("dashboard")}
+              </Form.Item>
+              <Form.Item label="Adduser">
+                {renderSwitch("addUser")}
+              </Form.Item>
+              <Form.Item label="Members">
+                {renderSwitch("members")}
+              </Form.Item>
+              <Form.Item label="Membership">
+                {renderSwitch("membership")}
+              </Form.Item>
+              <Form.Item label="Payments">
+                {renderSwitch("payments")}
+              </Form.Item>
+              <Form.Item label="Payment Report">
+                {renderSwitch("paymentReport1")}
+              </Form.Item>
+              <Form.Item label="Attendance">
+                {renderSwitch("attendance")}
+              </Form.Item>
+              {/* More Form Items */}
+            </Form>
+          </div>
+        </Col>
+        <Col className="gutter-row" span={6}>
+          <div className="menu-sorting-container">
+            <h1>Menu Sorting: </h1>
+            <div className="menu-sorting-block">
+              {/* Ensure menuItems is never undefined */}
+              <MenuSorting
+                menuItems={menuItems || []}
+                updateMenuItemsOrder={updateMenuItemsOrder}
+              />
+            </div>
+          </div>
+        </Col>
+      </Row>
+    </div>
+  );
+};
+
+export default Configuration;

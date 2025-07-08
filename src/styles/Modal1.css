@@ -1,0 +1,143 @@
+.renew-modal {
+    display: flex;
+    justify-content: space-around;
+
+}
+
+.renew-modal {
+    display: block;
+}
+
+/* .upgradediv { */
+/* display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+} */
+
+.plan {
+    display: flex;
+    flex-direction: column;
+
+}
+
+
+.main {
+    background: #7C4633;
+    color: white;
+}
+
+.btn {
+    padding: 12px 12px;
+    outline: yellow;
+    border: 2px solid white;
+    border-radius: 5px;
+    background: #7C4633;
+    color: white;
+}
+
+.card h2 {
+    margin-right: 30px;
+}
+
+.card {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.submit {
+    display: flex;
+    justify-content: end;
+}
+
+#submit {
+    padding: 2px 16px;
+    border-radius: 10px;
+    border: none;
+}
+
+.btn:hover {
+    color: yellow;
+}
+
+.renew-modal {
+    display: flex;
+    justify-content: space-around;
+}
+
+.custom-modal .ant-modal-content {
+    background-color: #7C4633;
+
+}
+
+.custom-modal .ant-modal-title {
+    background-color: #7C4633;
+    color: white;
+
+}
+
+.custom-modal .ant-modal-content {
+    padding: 30px;
+}
+
+.btn {
+    border-radius: 10px;
+}
+
+.renew-modal {
+    margin-top: 0px;
+}
+
+.custom-modal .ant-modal-content {
+    border-radius: 25px;
+}
+
+#submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    border-radius: 25px;
+}
+
+.active {
+    color: yellow;
+    border-color: yellow;
+}
+
+.orng {
+    /* color: #E96F35; */
+    font-size: medium;
+}
+
+.renew-modal {
+    display: flex;
+    gap: 10px;
+    /* Spacing between buttons */
+}
+
+.btn {
+    flex: 1;
+    /* All buttons take equal width */
+    text-align: center;
+    padding: 10px;
+    /* border: 1px solid #ccc; */
+
+    cursor: pointer;
+}
+
+.btn,.btn.active {
+    font-weight: bold;
+    border: 2px solid white;
+    outline: none;
+}
+ant-modal-content
+{
+    width: 70%;
+}

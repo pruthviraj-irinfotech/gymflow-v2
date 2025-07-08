@@ -1,0 +1,13 @@
+.scrollable-item {
+    height: 80px;
+    /* Ensure all items have a consistent height */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    /* Optional: Divider between items */
+    padding: 8px;
+    /* Optional: Adds padding within the item */
+    background-color: #f9f9f9;
+    /* Optional: Alternates the background */
+}
