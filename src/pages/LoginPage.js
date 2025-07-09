@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Col, Row, Button, Form, Input, message } from "antd";
+import { Col, Row, Button, Form, Input, message, Radio, Modal } from "antd";
 import { useNavigate } from "react-router-dom";
 import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
 
@@ -7,16 +7,28 @@ const CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID";
 
 function LoginPage() {
   const navigate = useNavigate();
+  const [loginMethod, setLoginMethod] = useState("password"); // "password" or "otp"
   const [otpSent, setOtpSent] = useState(false);
   const [otpInput, setOtpInput] = useState("");
+  const [forgotPasswordModal, setForgotPasswordModal] = useState(false);
+  const [forgotPasswordStep, setForgotPasswordStep] = useState("phone"); // "phone" or "verify"
+  const [forgotOtpSent, setForgotOtpSent] = useState(false);
+  const [forgotOtpInput, setForgotOtpInput] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  
   const otpLength = 6; // Configure the length of the OTP here
+
   const onGoogleLoginSuccess = (response) => {
     console.log("Google Login Success:", response);
+    navigate("/dashboard");
   };
 
   const onGoogleLoginError = () => {
     console.log("Google Login Failed");
+    message.error("Google login failed. Please try again.");
   };
+
   // Function to generate random OTP
   const fnGenerateOtp = () => {
     const otp = Array.from({ length: otpLength }, () =>
@@ -40,15 +52,87 @@ function LoginPage() {
     }
   };
 
+  // Function to validate password (you can implement your own logic)
+  const fnValidatePassword = (password) => {
+    // Replace this with your actual password validation logic
+    const storedPassword = localStorage.getItem("userPassword") || "123456"; // Default password for demo
+    if (password === storedPassword) {
+      message.success("Password validated successfully!");
+      return true;
+    } else {
+      message.error("Invalid password. Please try again.");
+      return false;
+    }
+  };
+
+  // Handle forgot password OTP generation
+  const fnSendForgotPasswordOtp = () => {
+    const otp = Array.from({ length: otpLength }, () =>
+      Math.floor(Math.random() * 10)
+    ).join("");
+    localStorage.setItem("forgotPasswordOtp", otp);
+    setForgotOtpSent(true);
+    message.success("OTP sent to your mobile number!");
+    console.log("Forgot Password OTP:", otp); // For testing purposes
+  };
+
+  // Handle forgot password OTP validation
+  const fnValidateForgotPasswordOtp = () => {
+    const generatedOtp = localStorage.getItem("forgotPasswordOtp");
+    if (forgotOtpInput === generatedOtp) {
+      message.success("OTP validated successfully!");
+      setForgotPasswordStep("reset");
+      return true;
+    } else {
+      message.error("Invalid OTP. Please try again.");
+      return false;
+    }
+  };
+
+  // Handle password reset
+  const fnResetPassword = () => {
+    if (newPassword !== confirmPassword) {
+      message.error("Passwords do not match!");
+      return;
+    }
+    if (newPassword.length < 6) {
+      message.error("Password must be at least 6 characters long!");
+      return;
+    }
+    
+    // Store new password (replace with your actual API call)
+    localStorage.setItem("userPassword", newPassword);
+    message.success("Password reset successfully!");
+    setForgotPasswordModal(false);
+    setForgotPasswordStep("phone");
+    setForgotOtpSent(false);
+    setForgotOtpInput("");
+    setNewPassword("");
+    setConfirmPassword("");
+  };
+
   const onFinish = (values) => {
-    if (fnValidateOtp()) {
-      console.log("Success:", values);
-      navigate("/dashboard");
+    if (loginMethod === "otp") {
+      if (fnValidateOtp()) {
+        console.log("Success:", values);
+        navigate("/dashboard");
+      }
+    } else if (loginMethod === "password") {
+      if (fnValidatePassword(values.password)) {
+        console.log("Success:", values);
+        navigate("/dashboard");
+      }
     }
   };
 
   const onFinishFailed = (errorInfo) => {
     console.log("Failed:", errorInfo);
+  };
+
+  const handleLoginMethodChange = (e) => {
+    setLoginMethod(e.target.value);
+    setOtpSent(false);
+    setOtpInput("");
   };
 
   return (
@@ -72,12 +156,24 @@ function LoginPage() {
             >
               Gayaan Fitness Park
             </h1>
+            
+            {/* Login Method Selection */}
+            <div style={{ marginBottom: "20px", textAlign: "center" }}>
+              <Radio.Group 
+                value={loginMethod} 
+                onChange={handleLoginMethodChange}
+                style={{ color: "white" }}
+              >
+                <Radio value="password" style={{ color: "white" }}>Login with Password</Radio>
+                <Radio value="otp" style={{ color: "white" }}>Login with OTP</Radio>
+              </Radio.Group>
+            </div>
+
             <Form
               className="login-form"
               name="basic"
-              labelCol={{ span: 8 }}
-              wrapperCol={{ span: 16 }}
-              // style={{ maxWidth: 600 }}
+              labelCol={{ span: 12 }}
+              wrapperCol={{ span: 6 }}
               initialValues={{ remember: true }}
               onFinish={onFinish}
               onFinishFailed={onFinishFailed}
@@ -88,45 +184,71 @@ function LoginPage() {
                 name="username"
                 rules={[
                   {
-                    required: false,
+                    required: true,
                     message: "Please input your Mobile Number!",
                   },
                 ]}
               >
-                <Row gutter={8}>
-                  <Col span={16}>
-                    <Input />
-                  </Col>
-                  <Col span={8}>
+                <Input style={{ width: "100%" }}/>
+              </Form.Item>
+
+              {loginMethod === "password" && (
+                <Form.Item
+                  label="Password"
+                  name="password"
+                  rules={[
+                    {
+                      required: true,
+                      message: "Please input your password!",
+                    },
+                  ]}
+                >
+                  <Input.Password style={{ width: "100%" }}/>
+                </Form.Item>
+              )}
+
+              {loginMethod === "otp" && (
+                <>
+                  <Form.Item>
                     <Button
                       className="sendOtp-btn"
-                      // type="primary"
                       onClick={fnGenerateOtp}
-                      // disabled={otpSent}
+                      style={{marginLeft:"200%"}}
                     >
                       Send OTP
                     </Button>
-                  </Col>
-                </Row>
-              </Form.Item>
+                  </Form.Item>
 
-              <Form.Item
-                label="OTP"
-                name="otp"
-                rules={[{ required: false, message: "Please input the OTP!" }]}
-              >
-                <Input
-                  value={otpInput}
-                  onChange={(e) => setOtpInput(e.target.value)}
-                  style={{ float: "left", width: "250px" }}
-                />
-              </Form.Item>
+                  <Form.Item
+                    label="OTP"
+                    name="otp"
+                    rules={[{ required: true, message: "Please input the OTP!" }]}
+                  >
+                    <Input
+                      value={otpInput}
+                      onChange={(e) => setOtpInput(e.target.value)}
+                      style={{ width: "100%" }}
+                    />
+                  </Form.Item>
+                </>
+              )}
+
+              {loginMethod === "password" && (
+                <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
+                  <Button
+                    type="link"
+                    onClick={() => setForgotPasswordModal(true)}
+                    style={{ color: "white", padding: 0 }}
+                  >
+                    Forgot Password?
+                  </Button>
+                </Form.Item>
+              )}
+
               <div className="google-login">
-                {/* <Form> */}
                 <div>
                   <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
                     <Button
-                      // type="primary"
                       htmlType="submit"
                       className="login-submit"
                       style={{
@@ -152,11 +274,9 @@ function LoginPage() {
                             onClick={renderProps.onClick}
                             disabled={renderProps.disabled}
                             className="login-submit"
-                            // style={{ marginaRight: "180px" }}
                             style={{
-                              padding: "15px 40px", // Increase padding for a bigger button
-                              fontSize: "16px", // Increase font size
-                              // width: "auto", // Adjust width as needed
+                              padding: "15px 40px",
+                              fontSize: "16px",
                               width: "100%",
                             }}
                           >
@@ -173,6 +293,88 @@ function LoginPage() {
         </Col>
         <Col className="gutter-row" span={6}></Col>
       </Row>
+
+      {/* Forgot Password Modal */}
+      <Modal
+        title="Reset Password"
+        open={forgotPasswordModal}
+        onCancel={() => {
+          setForgotPasswordModal(false);
+          setForgotPasswordStep("phone");
+          setForgotOtpSent(false);
+          setForgotOtpInput("");
+          setNewPassword("");
+          setConfirmPassword("");
+        }}
+        footer={null}
+        width={400}
+      >
+        {forgotPasswordStep === "phone" && (
+          <Form layout="vertical">
+            <Form.Item label="Mobile Number">
+              <Input placeholder="Enter your mobile number" />
+            </Form.Item>
+            <Form.Item>
+              <Button 
+                type="primary" 
+                onClick={fnSendForgotPasswordOtp}
+                disabled={forgotOtpSent}
+                style={{ width: "100%" }}
+              >
+                {forgotOtpSent ? "OTP Sent" : "Send OTP"}
+              </Button>
+            </Form.Item>
+            {forgotOtpSent && (
+              <>
+                <Form.Item label="Enter OTP">
+                  <Input
+                    value={forgotOtpInput}
+                    onChange={(e) => setForgotOtpInput(e.target.value)}
+                    placeholder="Enter 6-digit OTP"
+                  />
+                </Form.Item>
+                <Form.Item>
+                  <Button
+                    type="primary"
+                    onClick={fnValidateForgotPasswordOtp}
+                    style={{ width: "100%" }}
+                  >
+                    Verify OTP
+                  </Button>
+                </Form.Item>
+              </>
+            )}
+          </Form>
+        )}
+
+        {forgotPasswordStep === "reset" && (
+          <Form layout="vertical">
+            <Form.Item label="New Password">
+              <Input.Password
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Enter new password"
+              />
+            </Form.Item>
+            <Form.Item label="Confirm Password">
+              <Input.Password
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Confirm new password"
+              />
+            </Form.Item>
+            <Form.Item>
+              <Button
+                type="primary"
+                onClick={fnResetPassword}
+                style={{ width: "100%" }}
+              >
+                Reset Password
+              </Button>
+            </Form.Item>
+          </Form>
+        )}
+      </Modal>
     </div>
   );
 }

@@ -138,7 +138,7 @@ const Members = () => {
 
   return (
     <div className="members-container">
-      <Row gutter={16}>
+      <Row gutter={1}>
         <Col span={22} className="search-bar-container">
           <h1 className="search-title">Search:</h1>
           <Search
@@ -151,7 +151,7 @@ const Members = () => {
             style={{ width: '25%' }}
           />
         </Col>
-        <Col span={22} style={{ marginTop: '20px' }}>
+        <Col span={23} style={{ marginTop: '20px' }}>
           <Table
             dataSource={filteredData}
             columns={columns}

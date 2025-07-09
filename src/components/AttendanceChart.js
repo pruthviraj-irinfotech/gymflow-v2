@@ -18,7 +18,7 @@ const AttendanceChart = () => {
             {
                 label: "May",
                 data: [15, 20, 30, 35, 40, 50],
-                borderColor: "yellow",
+                borderColor: "green",
                 backgroundColor: "rgba(255, 255, 0, 0.2)",
                 tension: 0.3,
                 borderWidth: 2,
@@ -67,7 +67,7 @@ const AttendanceChart = () => {
                         x={width - margin.right - 10}
                         y={height - margin.bottom + 30}
                         textAnchor="middle"
-                        fill="white"
+                        // fill="white"
                         fontSize="15"
                     >
                         Days
@@ -78,7 +78,7 @@ const AttendanceChart = () => {
                         x={-height / 8}
                         y={margin.left - 40}
                         textAnchor="middle"
-                        fill="white"
+                        // fill="white"
                         fontSize="15"
                         transform="rotate(-90)"
                     >
@@ -123,14 +123,14 @@ const AttendanceChart = () => {
                             <line
                                 x1={margin.left}
                                 x2={width - margin.right}
-                                stroke={index === 0 ? "white" : "#444"}
+                                stroke={ "#444"}
                                 strokeDasharray={index === 0 ? "none" : "1,3"}
                             />
                             <text
                                 x={margin.left - 10}
                                 dy="0.32em"
                                 textAnchor="end"
-                                fill="white"
+                                // fill="white"
                                 fontSize="10"
                             >
                                 {tick}
@@ -144,13 +144,13 @@ const AttendanceChart = () => {
                             <line
                                 y1={0}
                                 y2={margin.top - height}
-                                stroke={i === 0 ? "white" : "#444"}
+                                stroke={ "#444"}
                                 strokeDasharray={i === 0 ? "none" : "1,3"}
                             />
                             <text
                                 y={15}
                                 textAnchor="middle"
-                                fill="white"
+                                // fill="white"
                                 fontSize="10"
                             >
                                 {label}
@@ -164,7 +164,7 @@ const AttendanceChart = () => {
                             x={width / 4}
                             y={height - margin.bottom + 40}  // Increased vertical offset for gap
                             textAnchor="middle"
-                            fill="white"
+                            // fill="white"
                             fontSize="12"
                         >
                             April
@@ -184,7 +184,7 @@ const AttendanceChart = () => {
                             x={width / 2.5}
                             y={height - margin.bottom + 40}  // Increased vertical offset for gap
                             textAnchor="middle"
-                            fill="white"
+                            // fill="white"
                             fontSize="12"
                         >
                             May
@@ -194,7 +194,7 @@ const AttendanceChart = () => {
                             x2={width / 2}
                             y1={height - margin.bottom + 50}  // Horizontal line for May with gap
                             y2={height - margin.bottom + 50}
-                            stroke="yellow"
+                            stroke="green"
                             strokeWidth="8"
                         />
                     </g>
@@ -203,7 +203,7 @@ const AttendanceChart = () => {
                             x={3 * width / 5}
                             y={height - margin.bottom + 40}  // Increased vertical offset for gap
                             textAnchor="middle"
-                            fill="white"
+                            // fill="white"
                             fontSize="12"
                         >
                             June

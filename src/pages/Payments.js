@@ -470,31 +470,43 @@ const Payments = () => {
 
   return (
     <div className="payments-container">
-      <Row gutter={16}>
-        <Col span={16} className="search-bar-container">
+      <Row gutter={1}>
+        <Col span={8} className="search-bar-container">
           <h1 className="search-title">Search:</h1>
-          <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-            <Search
-              placeholder="Search payments..."
-              allowClear
-              // enterButton="Search"
-              size="large"
-              onSearch={handleSearch}
-              onChange={(e) => handleSearch(e.target.value)}
-              style={{ width: '35%'}}
-            />
+          <Search
+            placeholder="Search payment records..."
+            allowClear
+            size="large"
+            onSearch={handleSearch}
+            onChange={(e) => handleSearch(e.target.value)}
+            style={{ width: '50%' }}
+          />
+        </Col>
+        <Col span={6}>
+          <div className="date-picker" style={{ marginTop: '15px' }}>
+            <label style={{ display: 'block', marginBottom: '5px' }}>From Date:</label>
             <DatePicker
-              placeholder="From Date"
               value={fromDate}
               onChange={setFromDate}
               format="MMMM D, YYYY"
+              placeholder="Select from date"
+              style={{ width: '50%' }}
             />
+          </div>
+        </Col>
+        <Col span={6}>
+          <div className="date-picker" style={{ marginTop: '15px' }}>
+            <label style={{ display: 'block', marginBottom: '5px' }}>To Date:</label>
             <DatePicker
-              placeholder="To Date"
               value={toDate}
               onChange={setToDate}
               format="MMMM D, YYYY"
+              placeholder="Select to date"
+              style={{ width: '50%' }}
             />
+          </div>
+        </Col>
+        <Col span={2} style={{ textAlign: 'right', marginTop: '15px' }}>
             <Popover
               placement="bottomRight"
               trigger="click"
@@ -504,7 +516,7 @@ const Payments = () => {
             >
               <Button icon={<FilterOutlined />}>Filter</Button>
             </Popover>
-          </div>
+         
         </Col>
         
         {/* Active Filters Display */}
@@ -532,7 +544,7 @@ const Payments = () => {
           </div>
         </Col>
 
-        <Col span={22}>
+        <Col span={23}>
           <Table
             dataSource={filteredData}
             columns={columns}

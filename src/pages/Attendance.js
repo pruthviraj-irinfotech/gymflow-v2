@@ -1,7 +1,11 @@
 import React, { useState } from "react";
-import { Col, DatePicker, Row, Button, Modal, Table } from "antd";
-import { PrinterOutlined } from "@ant-design/icons";
+import { Col, DatePicker, Row, Button, Modal, Table, Space, Input, Dropdown, Menu } from "antd";
+import { DownloadOutlined, FileExcelOutlined, FileTextOutlined } from "@ant-design/icons";
 import AttendanceChart from "../components/AttendanceChart";
+import "../styles/theme.css";
+import * as XLSX from 'xlsx';
+
+const { Search } = Input;
 
 const dataRecords = [
   {
@@ -11,7 +15,7 @@ const dataRecords = [
     membership: "Basic",
     attendancedatetime: "21-06-24 6:00 PM",
     status: "Present",
-    action: " Mark as Present",
+    action: "Mark as Present",
   },
   {
     key: "2",
@@ -40,13 +44,31 @@ const dataRecords = [
     status: "Absent",
     action: "Mark as Absent",
   },
+  {
+    key: "5",
+    userid: "G-0025",
+    name: "Sarah",
+    membership: "Premium",
+    attendancedatetime: "24-06-24 7:30 PM",
+    status: "Present",
+    action: "Mark as Present",
+  },
+  {
+    key: "6",
+    userid: "G-0026",
+    name: "Mike",
+    membership: "Silver",
+    attendancedatetime: "25-06-24 6:15 PM",
+    status: "Absent",
+    action: "Mark as Absent",
+  },
 ];
 
 function Attendance() {
   const [fromDate, setFromDate] = useState(null);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [chartKey, setChartKey] = useState(0);
-  const [sortedData, setSortedData] = useState(dataRecords);
+  const [searchText, setSearchText] = useState("");
 
   // Function to parse date from the custom format (DD-MM-YY H:MM AM/PM)
   const parseCustomDate = (dateString) => {
@@ -67,26 +89,138 @@ function Attendance() {
     return new Date(fullYear, parseInt(month) - 1, parseInt(day), adjustedHour, parseInt(minute));
   };
 
+  // Filter data based on search text
+  const filteredData = dataRecords.filter(item =>
+    Object.values(item).some(val =>
+      val.toString().toLowerCase().includes(searchText.toLowerCase())
+    )
+  );
+
+  // Handle attendance status toggle
+  const handleStatusToggle = (record) => {
+    // This would normally update the backend
+    console.log(`Toggling status for ${record.name}`);
+  };
+
+  // Function to convert data to CSV format
+  const exportToCSV = () => {
+    const currentDate = new Date().toLocaleDateString();
+    const headers = ['User ID', 'Name', 'Membership', 'Attendance Date & Time', 'Status'];
+    
+    // Create CSV content
+    const csvContent = [
+      // Header row
+      headers.join(','),
+      // Data rows
+      ...filteredData
+        .sort((a, b) => parseCustomDate(b.attendancedatetime) - parseCustomDate(a.attendancedatetime))
+        .map(record => [
+          record.userid,
+          record.name,
+          record.membership,
+          record.attendancedatetime,
+          record.status
+        ].join(','))
+    ].join('\n');
+
+    // Create and download CSV file
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `attendance_report_${currentDate.replace(/\//g, '-')}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  // Function to convert data to XLSX format
+  const exportToXLSX = () => {
+    const currentDate = new Date().toLocaleDateString();
+    
+    // Prepare data for XLSX
+    const worksheetData = [
+      // Header row
+      ['User ID', 'Name', 'Membership', 'Attendance Date & Time', 'Status'],
+      // Data rows
+      ...filteredData
+        .sort((a, b) => parseCustomDate(b.attendancedatetime) - parseCustomDate(a.attendancedatetime))
+        .map(record => [
+          record.userid,
+          record.name,
+          record.membership,
+          record.attendancedatetime,
+          record.status
+        ])
+    ];
+
+    // Create workbook and worksheet
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(worksheetData);
+    
+    // Add summary data
+    const presentCount = filteredData.filter(r => r.status === 'Present').length;
+    const absentCount = filteredData.filter(r => r.status === 'Absent').length;
+    const attendanceRate = Math.round((presentCount / filteredData.length) * 100);
+    
+    // Add summary at the bottom
+    const summaryStartRow = worksheetData.length + 2;
+    XLSX.utils.sheet_add_aoa(ws, [
+      ['Summary Statistics'],
+      ['Total Records', filteredData.length],
+      ['Present', presentCount],
+      ['Absent', absentCount],
+      ['Attendance Rate', `${attendanceRate}%`],
+      ['Report Generated', currentDate]
+    ], { origin: `A${summaryStartRow}` });
+
+    // Set column widths
+    ws['!cols'] = [
+      { wch: 10 }, // User ID
+      { wch: 15 }, // Name
+      { wch: 12 }, // Membership
+      { wch: 20 }, // Attendance Date & Time
+      { wch: 10 }  // Status
+    ];
+
+    // Add worksheet to workbook
+    XLSX.utils.book_append_sheet(wb, ws, 'Attendance Report');
+
+    // Download file
+    XLSX.writeFile(wb, `attendance_report_${currentDate.replace(/\//g, '-')}.xlsx`);
+  };
+
   // Columns with sorting functionality
   const columns = [
     {
       title: "User ID",
       dataIndex: "userid",
+      key: "userid",
       sorter: (a, b) => a.userid.localeCompare(b.userid),
     },
     {
       title: "Name",
       dataIndex: "name",
+      key: "name",
       sorter: (a, b) => a.name.localeCompare(b.name),
     },
     {
       title: "Membership",
       dataIndex: "membership",
+      key: "membership",
       sorter: (a, b) => a.membership.localeCompare(b.membership),
+      filters: [
+        { text: 'Basic', value: 'Basic' },
+        { text: 'Premium', value: 'Premium' },
+        { text: 'Silver', value: 'Silver' },
+      ],
+      onFilter: (value, record) => record.membership === value,
     },
     {
       title: "Attendance Date and Time",
       dataIndex: "attendancedatetime",
+      key: "attendancedatetime",
       sorter: (a, b) => {
         const dateA = parseCustomDate(a.attendancedatetime);
         const dateB = parseCustomDate(b.attendancedatetime);
@@ -96,26 +230,42 @@ function Attendance() {
     {
       title: "Status",
       dataIndex: "status",
+      key: "status",
       sorter: (a, b) => a.status.localeCompare(b.status),
       filters: [
         { text: 'Present', value: 'Present' },
         { text: 'Absent', value: 'Absent' },
       ],
       onFilter: (value, record) => record.status === value,
-    },
-    {
-      title: "Action",
-      dataIndex: "action",
-      render: (_, record) => (
-        <Button
+      render: (status) => (
+        <span
           style={{
-            backgroundColor: record.status === "Present" ? "green" : "red",
-            color: "white",
-            border: "none",
+            color: status === "Present" ? "#52c41a" : "#f5222d",
+            fontWeight: "bold",
           }}
         >
-          {record.action}
-        </Button>
+          {status}
+        </span>
+      ),
+    },
+    {
+      title: "Actions",
+      key: "actions",
+      render: (_, record) => (
+        <Space size="middle">
+          <Button
+            type={record.status === "Present" ? "primary" : "default"}
+            size="small"
+            onClick={() => handleStatusToggle(record)}
+            style={{
+              backgroundColor: record.status === "Present" ? "#52c41a" : "#f5222d",
+              borderColor: record.status === "Present" ? "#52c41a" : "#f5222d",
+              color: "white",
+            }}
+          >
+            {record.action}
+          </Button>
+        </Space>
       ),
     },
   ];
@@ -133,211 +283,101 @@ function Attendance() {
     setIsModalVisible(false);
   };
 
-  // Function to print attendance report
-  const printAttendanceReport = () => {
-    const printWindow = window.open('', '_blank');
-    const currentDate = new Date().toLocaleDateString();
-    
-    const printContent = `
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <title>Attendance Report</title>
-        <style>
-          @media print {
-            body { margin: 0; }
-            .no-print { display: none; }
-          }
-          body { 
-            font-family: Arial, sans-serif; 
-            margin: 20px; 
-            color: #333;
-          }
-          .header {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #333;
-            padding-bottom: 10px;
-          }
-          .report-info {
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-          }
-          table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            margin-top: 20px;
-            font-size: 12px;
-          }
-          th, td { 
-            border: 1px solid #ddd; 
-            padding: 8px; 
-            text-align: left; 
-          }
-          th { 
-            background-color: #f8f9fa; 
-            font-weight: bold;
-            color: #333;
-          }
-          .present { 
-            color: #28a745; 
-            font-weight: bold; 
-          }
-          .absent { 
-            color: #dc3545; 
-            font-weight: bold; 
-          }
-          .summary {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #f8f9fa;
-            border-left: 4px solid #007bff;
-          }
-          .summary-stats {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 10px;
-          }
-          .stat-item {
-            text-align: center;
-          }
-          .stat-number {
-            font-size: 24px;
-            font-weight: bold;
-            color: #007bff;
-          }
-        </style>
-      </head>
-      <body>
-        <div class="header">
-          <h1>Attendance Report</h1>
-          <p>Comprehensive Attendance Analysis</p>
-        </div>
-        
-        <div class="report-info">
-          <div><strong>Report Generated:</strong> ${currentDate}</div>
-          <div><strong>Total Records:</strong> ${dataRecords.length}</div>
-        </div>
-
-        <table>
-          <thead>
-            <tr>
-              <th>User ID</th>
-              <th>Name</th>
-              <th>Membership</th>
-              <th>Attendance Date & Time</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${dataRecords
-              .sort((a, b) => parseCustomDate(b.attendancedatetime) - parseCustomDate(a.attendancedatetime))
-              .map(record => `
-              <tr>
-                <td>${record.userid}</td>
-                <td>${record.name}</td>
-                <td>${record.membership}</td>
-                <td>${record.attendancedatetime}</td>
-                <td class="${record.status.toLowerCase()}">${record.status}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-
-        <div class="summary">
-          <h3>Summary Statistics</h3>
-          <div class="summary-stats">
-            <div class="stat-item">
-              <div class="stat-number">${dataRecords.filter(r => r.status === 'Present').length}</div>
-              <div>Present</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">${dataRecords.filter(r => r.status === 'Absent').length}</div>
-              <div>Absent</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">${Math.round((dataRecords.filter(r => r.status === 'Present').length / dataRecords.length) * 100)}%</div>
-              <div>Attendance Rate</div>
-            </div>
-          </div>
-        </div>
-      </body>
-      </html>
-    `;
-
-    printWindow.document.write(printContent);
-    printWindow.document.close();
-    
-    // Wait for content to load then print
-    setTimeout(() => {
-      printWindow.print();
-      printWindow.close();
-    }, 500);
+  const handleSearch = (value) => {
+    setSearchText(value);
   };
 
+  // Export dropdown menu
+  const exportMenu = (
+    <Menu>
+      <Menu.Item key="csv" icon={<FileTextOutlined />} onClick={exportToCSV}>
+        Export as CSV
+      </Menu.Item>
+      <Menu.Item key="xlsx" icon={<FileExcelOutlined />} onClick={exportToXLSX}>
+        Export as XLSX
+      </Menu.Item>
+    </Menu>
+  );
+
   return (
-    <>
-      <Row className="payment-page-block" gutter={1}>
-        <Col className="gutter-row" span={2}></Col>
-        <Col className="gutter-row" span={18}>
-          <div className="date-picker">
-            <label>Date: </label>
+    <div className="attendance-container">
+      <Row gutter={1}>
+        <Col span={9} className="search-bar-container">
+          <h1 className="search-title">Search:</h1>
+          <Search
+            placeholder="Search attendance records..."
+            allowClear
+            size="large"
+            onSearch={handleSearch}
+            onChange={(e) => handleSearch(e.target.value)}
+            style={{ width: '50%' }}
+          />
+        </Col>
+        <Col span={9}>
+          <div className="date-picker" style={{ marginTop: '12px' }}>
+            <label style={{ marginRight: '10px' }}>Filter by Date: </label>
             <DatePicker
               selected={fromDate}
               onChange={handleFromDate}
-              dateFormat="MMMM d, yyyy"
+              placeholder="Select date"
+              style={{ width: '50%' }}
             />
           </div>
         </Col>
-        <Col className="gutter-row" span={4}>
-          <Button onClick={handleShowModal}>Attendance Report</Button>
+        <Col span={4} style={{ marginTop: '20px', textAlign: 'right' }}>
+          <Button 
+            type="primary" 
+            onClick={handleShowModal}
+            style={{ marginRight: '10px' }}
+          >
+            Attendance Report
+          </Button>
         </Col>
       </Row>
-      <br />
-      <Row className="payment-page-block" gutter={1}>
-        <Col className="gutter-row" span={1}></Col>
-        <Col className="gutter-row" span={22}>
+      
+      <Row gutter={1}>
+        <Col span={23} style={{ marginTop: '20px' }}>
           <Table
-            className="user-data-table"
+            className="attendance-data-table"
             columns={columns}
-            dataSource={dataRecords}
+            dataSource={filteredData}
             pagination={{
               pageSize: 10,
               showSizeChanger: true,
               showQuickJumper: true,
-              showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`,
+              showTotal: (total, range) =>
+                `${range[0]}-${range[1]} of ${total} attendance records`,
             }}
+            scroll={{ x: true }}
+            size="middle"
+            bordered
           />
         </Col>
-        <Col className="gutter-row" span={1}></Col>
       </Row>
 
-      {/* Modal with animated chart and print functionality */}
+      {/* Modal with animated chart and export functionality */}
       <Modal
         title="Attendance Report"
         visible={isModalVisible}
         onCancel={handleHideModal}
         footer={[
-          <Button 
-            key="print" 
-            type="primary" 
-            icon={<PrinterOutlined />} 
-            onClick={printAttendanceReport}
-          >
-            Print Report
-          </Button>,
+          <Dropdown key="export" overlay={exportMenu} trigger={['click']}>
+            <Button 
+              type="primary" 
+              icon={<DownloadOutlined />}
+            >
+              Export Report
+            </Button>
+          </Dropdown>,
           <Button key="close" onClick={handleHideModal}>
             Close
           </Button>
         ]}
-        style={{ backgroundColor: "red" }}
-        className="bg-black"
         width={800}
       >
         <AttendanceChart key={chartKey} />
       </Modal>
-    </>
+    </div>
   );
 }
 

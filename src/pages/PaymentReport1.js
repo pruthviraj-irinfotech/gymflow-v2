@@ -1,16 +1,16 @@
-import { Col, Row, DatePicker, Button, Modal, Table } from "antd";
+import { Col, Row, DatePicker, Button, Table, Space, Input } from "antd";
 import "../styles/theme.css";
 import React, { useEffect, useState } from "react";
-import { Space, Dropdown, message } from "antd";
+import { message } from "antd";
 import {
-  DownloadOutlined,
-  PrinterOutlined,
-  DownOutlined,
+  FileExcelOutlined,
+  FileTextOutlined,
 } from "@ant-design/icons";
 
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import autoTable from "jspdf-autotable";
+import * as XLSX from "xlsx";
 
 import {
   Chart as ChartJS,
@@ -28,6 +28,8 @@ import faker from "faker";
 import PaymentAreaChart from "./PaymentAreaChart";
 import { toast } from "react-toastify";
 import { getAllPayments } from "../services/PaymentService";
+
+const { Search } = Input;
 
 ChartJS.register(
   CategoryScale,
@@ -141,6 +143,34 @@ const data = [
     due: 4600,
     status: "due",
   },
+  {
+    key: "6",
+    date: "28-07-2024",
+    nameofpayee: "Sarah Wilson",
+    particulars: "Premium-3 Months",
+    transactionid: "GYM-0150-MEM",
+    membershipamount: 9000,
+    discountamount: 450,
+    tax: 90,
+    totalamount: 8640,
+    paidamount: 8640,
+    due: 0,
+    status: "completed",
+  },
+  {
+    key: "7",
+    date: "29-07-2024",
+    nameofpayee: "Alex Turner",
+    particulars: "Basic-1 Month",
+    transactionid: "GYM-0155-MEM",
+    membershipamount: 2000,
+    discountamount: 50,
+    tax: 20,
+    totalamount: 1970,
+    paidamount: 1000,
+    due: 970,
+    status: "due",
+  },
 ];
 
 // Function to parse date from DD-MM-YYYY format
@@ -157,6 +187,14 @@ function PaymentReport1() {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [chartKey, setChartKey] = useState(0);
   const [selectedTransactionLimit, setSelectedTransactionLimit] = useState("All");
+  const [searchText, setSearchText] = useState("");
+
+  // Filter data based on search text
+  const filteredData = data.filter(item =>
+    Object.values(item).some(val =>
+      val.toString().toLowerCase().includes(searchText.toLowerCase())
+    )
+  );
 
   // Enhanced columns with sorting and filtering
   const columns = [
@@ -165,7 +203,6 @@ function PaymentReport1() {
       dataIndex: "date",
       key: "date",
       sorter: (a, b) => parseDate(a.date) - parseDate(b.date),
-      defaultSortOrder: 'descend',
     },
     {
       title: "Name Of Payee",
@@ -183,6 +220,7 @@ function PaymentReport1() {
         { text: 'Basic-3 Months', value: 'Basic-3 Months' },
         { text: 'Basic-6 Months', value: 'Basic-6 Months' },
         { text: 'Premium-1 Month', value: 'Premium-1 Month' },
+        { text: 'Premium-3 Months', value: 'Premium-3 Months' },
       ],
       onFilter: (value, record) => record.particulars.includes(value),
     },
@@ -193,35 +231,35 @@ function PaymentReport1() {
       sorter: (a, b) => a.transactionid.localeCompare(b.transactionid),
     },
     {
-      title: "Membership Amount(Rs)",
+      title: "Membership Amount",
       dataIndex: "membershipamount",
       key: "membershipamount",
       sorter: (a, b) => a.membershipamount - b.membershipamount,
       render: (amount) => `₹${amount.toLocaleString()}`,
     },
     {
-      title: "Discount Amount(Rs)",
+      title: "Discount Amount",
       dataIndex: "discountamount",
       key: "discountamount",
       sorter: (a, b) => a.discountamount - b.discountamount,
       render: (amount) => `₹${amount.toLocaleString()}`,
     },
     {
-      title: "Tax(Rs)",
+      title: "Tax",
       dataIndex: "tax",
       key: "tax",
       sorter: (a, b) => a.tax - b.tax,
       render: (amount) => `₹${amount.toLocaleString()}`,
     },
     {
-      title: "Total Amount(Rs)",
+      title: "Total Amount",
       dataIndex: "totalamount",
       key: "totalamount",
       sorter: (a, b) => a.totalamount - b.totalamount,
       render: (amount) => `₹${amount.toLocaleString()}`,
     },
     {
-      title: "Paid Amount(Rs)",
+      title: "Paid Amount",
       dataIndex: "paidamount",
       key: "paidamount",
       sorter: (a, b) => a.paidamount - b.paidamount,
@@ -296,6 +334,10 @@ function PaymentReport1() {
     console.log("Selected Transactions: ", e);
   };
 
+  const handleSearch = (value) => {
+    setSearchText(value);
+  };
+
   const items = [
     {
       label: "All Transactions",
@@ -324,15 +366,6 @@ function PaymentReport1() {
     onClick: handleMenuClick,
   };
 
-  const handleShowModal = () => {
-    setChartKey((prevKey) => prevKey + 1);
-    setIsModalVisible(true);
-  };
-
-  const handleHideModal = () => {
-    setIsModalVisible(false);
-  };
-
   const generatePDF = async () => {
     toast.success("Downloading your Payment Report. Please wait a moment...", {
       position: toast.POSITION.BOTTOM_RIGHT,
@@ -355,325 +388,222 @@ function PaymentReport1() {
     pdf.save("PaymentReport_" + printDate + ".pdf");
   };
 
-  const printPaymentReport = () => {
-    const printWindow = window.open('', '_blank');
+  // Function to prepare data for export
+  const prepareDataForExport = () => {
     const currentDate = new Date().toLocaleDateString();
     
     // Calculate summary statistics
-    const totalTransactions = data.length;
-    const completedTransactions = data.filter(r => r.status === 'completed').length;
-    const dueTransactions = data.filter(r => r.status === 'due').length;
-    const processingTransactions = data.filter(r => r.status === 'in processing').length;
-    const totalAmount = data.reduce((sum, r) => sum + r.totalamount, 0);
-    const totalPaid = data.reduce((sum, r) => sum + r.paidamount, 0);
-    const totalDue = data.reduce((sum, r) => sum + r.due, 0);
-    
-    const printContent = `
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <title>Payment Report</title>
-        <style>
-          @media print {
-            body { margin: 0; }
-            .no-print { display: none; }
-          }
-          body { 
-            font-family: Arial, sans-serif; 
-            margin: 20px; 
-            color: #333;
-          }
-          .header {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #333;
-            padding-bottom: 10px;
-          }
-          .report-info {
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-          }
-          table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            margin-top: 20px;
-            font-size: 10px;
-          }
-          th, td { 
-            border: 1px solid #ddd; 
-            padding: 6px; 
-            text-align: left; 
-          }
-          th { 
-            background-color: #f8f9fa; 
-            font-weight: bold;
-            color: #333;
-          }
-          .completed { 
-            color: #28a745; 
-            font-weight: bold; 
-          }
-          .due { 
-            color: #dc3545; 
-            font-weight: bold; 
-          }
-          .processing { 
-            color: #ffc107; 
-            font-weight: bold; 
-          }
-          .summary {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #f8f9fa;
-            border-left: 4px solid #007bff;
-          }
-          .summary-stats {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 10px;
-            flex-wrap: wrap;
-          }
-          .stat-item {
-            text-align: center;
-            margin: 5px;
-          }
-          .stat-number {
-            font-size: 18px;
-            font-weight: bold;
-            color: #007bff;
-          }
-          .amount-positive { color: #28a745; }
-          .amount-negative { color: #dc3545; }
-        </style>
-      </head>
-      <body>
-        <div class="header">
-          <h1>Payment Report</h1>
-          <p>Comprehensive Payment Analysis</p>
-        </div>
+    const totalTransactions = filteredData.length;
+    const completedTransactions = filteredData.filter(r => r.status === 'completed').length;
+    const dueTransactions = filteredData.filter(r => r.status === 'due').length;
+    const processingTransactions = filteredData.filter(r => r.status === 'in processing').length;
+    const totalAmount = filteredData.reduce((sum, r) => sum + r.totalamount, 0);
+    const totalPaid = filteredData.reduce((sum, r) => sum + r.paidamount, 0);
+    const totalDue = filteredData.reduce((sum, r) => sum + r.due, 0);
+
+    // Sort data by date (newest first)
+    const sortedData = [...filteredData].sort((a, b) => parseDate(b.date) - parseDate(a.date));
+
+    // Prepare export data
+    const exportData = sortedData.map(record => ({
+      Date: record.date,
+      "Name of Payee": record.nameofpayee,
+      Particulars: record.particulars,
+      "Transaction ID": record.transactionid,
+      "Membership Amount": record.membershipamount,
+      "Discount Amount": record.discountamount,
+      Tax: record.tax,
+      "Total Amount": record.totalamount,
+      "Paid Amount": record.paidamount,
+      Due: record.due,
+      Status: record.status
+    }));
+
+    // Add summary row
+    const summaryData = [
+      {},
+      { Date: "SUMMARY STATISTICS", "Name of Payee": "", Particulars: "", "Transaction ID": "", "Membership Amount": "", "Discount Amount": "", Tax: "", "Total Amount": "", "Paid Amount": "", Due: "", Status: "" },
+      { Date: "Report Generated", "Name of Payee": currentDate, Particulars: "", "Transaction ID": "", "Membership Amount": "", "Discount Amount": "", Tax: "", "Total Amount": "", "Paid Amount": "", Due: "", Status: "" },
+      { Date: "Total Transactions", "Name of Payee": totalTransactions, Particulars: "", "Transaction ID": "", "Membership Amount": "", "Discount Amount": "", Tax: "", "Total Amount": "", "Paid Amount": "", Due: "", Status: "" },
+      { Date: "Completed Transactions", "Name of Payee": completedTransactions, Particulars: "", "Transaction ID": "", "Membership Amount": "", "Discount Amount": "", Tax: "", "Total Amount": "", "Paid Amount": "", Due: "", Status: "" },
+      { Date: "Due Transactions", "Name of Payee": dueTransactions, Particulars: "", "Transaction ID": "", "Membership Amount": "", "Discount Amount": "", Tax: "", "Total Amount": "", "Paid Amount": "", Due: "", Status: "" },
+      { Date: "Processing Transactions", "Name of Payee": processingTransactions, Particulars: "", "Transaction ID": "", "Membership Amount": "", "Discount Amount": "", Tax: "", "Total Amount": "", "Paid Amount": "", Due: "", Status: "" },
+      { Date: "Total Amount", "Name of Payee": `₹${totalAmount.toLocaleString()}`, Particulars: "", "Transaction ID": "", "Membership Amount": "", "Discount Amount": "", Tax: "", "Total Amount": "", "Paid Amount": "", Due: "", Status: "" },
+      { Date: "Total Paid", "Name of Payee": `₹${totalPaid.toLocaleString()}`, Particulars: "", "Transaction ID": "", "Membership Amount": "", "Discount Amount": "", Tax: "", "Total Amount": "", "Paid Amount": "", Due: "", Status: "" },
+      { Date: "Total Due", "Name of Payee": `₹${totalDue.toLocaleString()}`, Particulars: "", "Transaction ID": "", "Membership Amount": "", "Discount Amount": "", Tax: "", "Total Amount": "", "Paid Amount": "", Due: "", Status: "" },
+    ];
+
+    return [...exportData, ...summaryData];
+  };
+
+  // Function to export to CSV
+  const exportToCSV = () => {
+    try {
+      const exportData = prepareDataForExport();
+      const ws = XLSX.utils.json_to_sheet(exportData);
+      const csv = XLSX.utils.sheet_to_csv(ws);
+      
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      
+      if (link.download !== undefined) {
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
         
-        <div class="report-info">
-          <div><strong>Report Generated:</strong> ${currentDate}</div>
-          <div><strong>Total Records:</strong> ${totalTransactions}</div>
-        </div>
+        const now = new Date();
+        const timestamp = `${now.getFullYear()}-${(now.getMonth() + 1).toString().padStart(2, '0')}-${now.getDate().toString().padStart(2, '0')}`;
+        link.setAttribute('download', `PaymentReport_${timestamp}.csv`);
+        link.style.visibility = 'hidden';
+        
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        toast.success("CSV file downloaded successfully!", {
+          position: toast.POSITION.BOTTOM_RIGHT,
+        });
+      }
+    } catch (error) {
+      console.error('Error exporting to CSV:', error);
+      toast.error("Error exporting to CSV. Please try again.", {
+        position: toast.POSITION.BOTTOM_RIGHT,
+      });
+    }
+  };
 
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Payee</th>
-              <th>Particulars</th>
-              <th>Transaction ID</th>
-              <th>Membership(₹)</th>
-              <th>Discount(₹)</th>
-              <th>Tax(₹)</th>
-              <th>Total(₹)</th>
-              <th>Paid(₹)</th>
-              <th>Due(₹)</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${data
-              .sort((a, b) => parseDate(b.date) - parseDate(a.date))
-              .map(record => `
-              <tr>
-                <td>${record.date}</td>
-                <td>${record.nameofpayee}</td>
-                <td>${record.particulars}</td>
-                <td>${record.transactionid}</td>
-                <td>₹${record.membershipamount.toLocaleString()}</td>
-                <td>₹${record.discountamount.toLocaleString()}</td>
-                <td>₹${record.tax.toLocaleString()}</td>
-                <td>₹${record.totalamount.toLocaleString()}</td>
-                <td>₹${record.paidamount.toLocaleString()}</td>
-                <td class="${record.due > 0 ? 'amount-negative' : 'amount-positive'}">₹${record.due.toLocaleString()}</td>
-                <td class="${record.status.replace(' ', '')}">${record.status}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-
-        <div class="summary">
-          <h3>Summary Statistics</h3>
-          <div class="summary-stats">
-            <div class="stat-item">
-              <div class="stat-number">${totalTransactions}</div>
-              <div>Total Transactions</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">${completedTransactions}</div>
-              <div>Completed</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">${dueTransactions}</div>
-              <div>Due</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">${processingTransactions}</div>
-              <div>Processing</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">₹${totalAmount.toLocaleString()}</div>
-              <div>Total Amount</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">₹${totalPaid.toLocaleString()}</div>
-              <div>Total Paid</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">₹${totalDue.toLocaleString()}</div>
-              <div>Total Due</div>
-            </div>
-          </div>
-        </div>
-      </body>
-      </html>
-    `;
-
-    printWindow.document.write(printContent);
-    printWindow.document.close();
-    
-    setTimeout(() => {
-      printWindow.print();
-      printWindow.close();
-    }, 500);
+  // Function to export to XLSX
+  const exportToXLSX = () => {
+    try {
+      const exportData = prepareDataForExport();
+      const ws = XLSX.utils.json_to_sheet(exportData);
+      
+      // Set column widths
+      const colWidths = [
+        { wch: 12 }, // Date
+        { wch: 20 }, // Name of Payee
+        { wch: 18 }, // Particulars
+        { wch: 16 }, // Transaction ID
+        { wch: 18 }, // Membership Amount
+        { wch: 16 }, // Discount Amount
+        { wch: 10 }, // Tax
+        { wch: 15 }, // Total Amount
+        { wch: 15 }, // Paid Amount
+        { wch: 12 }, // Due
+        { wch: 15 }, // Status
+      ];
+      ws['!cols'] = colWidths;
+      
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Payment Report");
+      
+      const now = new Date();
+      const timestamp = `${now.getFullYear()}-${(now.getMonth() + 1).toString().padStart(2, '0')}-${now.getDate().toString().padStart(2, '0')}`;
+      
+      XLSX.writeFile(wb, `PaymentReport_${timestamp}.xlsx`);
+      
+      toast.success("Excel file downloaded successfully!", {
+        position: toast.POSITION.BOTTOM_RIGHT,
+      });
+    } catch (error) {
+      console.error('Error exporting to XLSX:', error);
+      toast.error("Error exporting to Excel. Please try again.", {
+        position: toast.POSITION.BOTTOM_RIGHT,
+      });
+    }
   };
 
   return (
-    <div className="paymentreport-block">
+    <div className="payment-report-container">
       {/* Chart Section */}
-      <Row gutter={1} className="payment-chart-row">
-        <Col className="gutter-row" span={2}>
-          &nbsp; <span className="payment-chart-heading">Payment Chart</span>
-        </Col>
-        <Col className="gutter-row" span={18}>
-          <PaymentAreaChart />
-        </Col>
-        <Col className="gutter-row" span={4}>
-          <Button onClick={handleShowModal}>Payment Report</Button>
+      <Row gutter={1} style={{backgroundColor:"#c0a7a770", borderRadius: "15px", width:"95%"}} className="payment-chart-row">
+        <Col span={22}>
+          <div style={{ marginBottom: '20px' }}>
+            <h2 className="payment-chart-heading">Payment Chart</h2>
+            <PaymentAreaChart />
+          </div>
         </Col>
       </Row>
 
-      {/* Filter Section */}
-      <Row gutter={1} className="payment-filter-row">
-        <Col className="gutter-row" span={3}>
-          {/* <Dropdown menu={menuProps} className="payment-btn-color">
-            <Button>
-              <Space>
-                {selectedTransactionLimit} Transactions
-                <DownOutlined />
-              </Space>
-            </Button>
-          </Dropdown> */}
+      {/* Search and Filter Section */}
+      <Row gutter={1}>
+        <Col span={8} className="search-bar-container">
+          <h1 className="search-title">Search:</h1>
+          <Search
+            placeholder="Search payment records..."
+            allowClear
+            size="large"
+            onSearch={handleSearch}
+            onChange={(e) => handleSearch(e.target.value)}
+            style={{ width: '50%' }}
+          />
         </Col>
-        <Col className="gutter-row" span={5}>
-          <div className="date-picker">
-            <label>From Date: </label>
+        <Col span={5}>
+          <div className="date-picker" style={{ marginTop: '15px' }}>
+            <label style={{ display: 'block', marginBottom: '5px' }}>From Date:</label>
             <DatePicker
               selected={fromDate}
               onChange={handleFromDate}
-              dateFormat="MMMM d, yyyy"
+              placeholder="Select from date"
+              style={{ width: '50%' }}
             />
           </div>
         </Col>
-        <Col className="gutter-row" span={4}>
-          <div className="date-picker">
-            <label>To Date: </label>
+        <Col span={5}>
+          <div className="date-picker" style={{ marginTop: '15px' }}>
+            <label style={{ display: 'block', marginBottom: '5px' }}>To Date:</label>
             <DatePicker
               selected={toDate}
               onChange={handleToDate}
-              dateFormat="MMMM d, yyyy"
+              placeholder="Select to date"
+              style={{ width: '50%' }}
             />
           </div>
         </Col>
-        <Col className="gutter-row" span={4}>
-          <Button
-            type="primary"
-            shape="round"
-            className="payment-btn-color"
-            size={size}
-            onClick={generatePDF}
-          >
-            Download {<DownloadOutlined />}
-          </Button>
-        </Col>
-        <Col className="gutter-row" span={4}>
-          <Button
-            type="primary"
-            shape="round"
-            className="payment-btn-color"
-            size={size}
-            onClick={printPaymentReport}
-          >
-            Print Report
-            {<PrinterOutlined />}
-          </Button>
+        <Col span={4} style={{ marginTop: '20px', textAlign: 'right' }}>
+          <Space>
+            <Button
+              type="primary"
+              shape="round"
+              onClick={exportToCSV}
+              icon={<FileTextOutlined />}
+              style={{ backgroundColor: '#52c41a', borderColor: '#52c41a' }}
+            >
+              CSV
+            </Button>
+            <Button
+              type="primary"
+              shape="round"
+              onClick={exportToXLSX}
+              icon={<FileExcelOutlined />}
+              style={{ backgroundColor: '#1890ff', borderColor: '#1890ff' }}
+            >
+              Excel
+            </Button>
+          </Space>
         </Col>
       </Row>
 
       {/* Table Section */}
       <Row gutter={1}>
-        {/* <Col className="gutter-row" span={1}></Col> */}
-        <Col className="payment-gutter-row" span={23}>
-          {/* <Table
-            className="user-data-table"
-            // columns={columns}
-            // dataSource={data}
-            pagination={{
-              pageSize: 10,
-              showSizeChanger: true,
-              showQuickJumper: true,
-              showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`,
-            }}
-          /> */}
+        <Col span={23} style={{ marginTop: '20px' }}>
           <Table
             id="pdfContent"
-            className="paymentreport-table-block"
+            className="payment-data-table"
             columns={columns}
-            dataSource={data}
+            dataSource={filteredData}
             pagination={{
               pageSize: 10,
               showSizeChanger: true,
               showQuickJumper: true,
-              showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`,
+              showTotal: (total, range) =>
+                `${range[0]}-${range[1]} of ${total} payment records`,
             }}
+            scroll={{ x: true }}
+            size="middle"
+            bordered
           />
         </Col>
-        <Col className="gutter-row" span={1}></Col>
       </Row>
-
-      {/* Modal with Chart */}
-      <Modal
-        title="Payment Report"
-        visible={isModalVisible}
-        onCancel={handleHideModal}
-        footer={[
-          <Button 
-            key="download" 
-            type="primary" 
-            icon={<DownloadOutlined />} 
-            onClick={generatePDF}
-          >
-            Download PDF
-          </Button>,
-          <Button 
-            key="print" 
-            type="primary" 
-            icon={<PrinterOutlined />} 
-            onClick={printPaymentReport}
-          >
-            Print Report
-          </Button>,
-          <Button key="close" onClick={handleHideModal}>
-            Close
-          </Button>
-        ]}
-        width={800}
-      >
-        <PaymentAreaChart key={chartKey} />
-      </Modal>
     </div>
   );
 }

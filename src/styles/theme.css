@@ -429,7 +429,7 @@ body {
 }
 
 .popover-item:hover {
-  color: yellow !important;
+  color: blue !important;
   cursor: pointer;
 }
 
@@ -440,7 +440,7 @@ body {
 }
 
 .ant-popover-inner:has(.logo-pop-content) {
-  background-color: #7c4633 !important;
+  background-color: white !important;
   padding: 10px; /* Optional: Add padding to the content */
   box-shadow: 5px 0 10px rgba(0, 0, 0, 0.2),
     /* Shadow to the right */ -5px 0 10px rgba(0, 0, 0, 0.2),
@@ -1008,6 +1008,10 @@ body {
   color: white;
   border-radius: 15px !important;
   margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+  /* align-items: center; */
 }
 
 .area-chart {
@@ -1018,8 +1022,10 @@ body {
 
 .payment-chart-heading {
   position: relative;
-  top: 10px;
-  left: 10px;
+  /* top: 10px; */
+  /* left: 10px; */
+  margin: 10px;
+  text-align: center;
 }
 
 .date-info {
@@ -1208,7 +1214,7 @@ body {
   display: flex;
   align-items: center; /* Aligns h1 and input in the same line */
   width: 80%; /* Width of the search bar container */
-  margin: 20px auto; /* Center align and add bottom margin */
+  /* margin: 20px auto; Center align and add bottom margin */
   position: relative;
   left: 40px; /* Move the search bar 40px to the right */
 }
