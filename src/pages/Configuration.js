@@ -3,6 +3,7 @@ import { message, Col, Row, Switch, Form } from "antd";
 import { UserOutlined } from "@ant-design/icons";
 import "../styles/theme.css";
 import MenuSorting from "./MenuSorting1";
+import EmailTemplate from "../components/EmailTemplate";
 
 const initialData = [
   {
@@ -70,8 +71,8 @@ const Configuration = ({
       unCheckedChildren=""
       style={{
         margin: "0 5px",
-        backgroundColor: config[name] ? "#ff6600" : "#fff",
-        borderColor: config[name] ? "#ff6600" : "#d9d9d9",
+        backgroundColor: config[name] ? "#2E5077" : "#F6F4F0",
+        borderColor: config[name] ? "#2E5077" : "#F6F4F0",
         color: config[name] ? "#fff" : "#000",
       }}
     />
@@ -81,17 +82,18 @@ const Configuration = ({
     <div className="configuration-container">
       <Row gutter={1} className="configuration-row">
         <Col className="gutter-row" span={0}></Col>
-        <Col className="gutter-row" span={16}>
+        <Col className="gutter-row" span={24}>
           <div
             className="config-block"
             style={{
-              backgroundColor: "#7c4633",
+              backgroundColor: "white",
               padding: "20px",
-              color: "white",
+              color: "black",
+              borderRadius:"48px"
             }}
           >
-            <h1>Configuration</h1>
-            <Form layout="horizontal">
+            <h1>System Configuration</h1>
+            <Form layout="horizontal" style={{display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "20px"}}>
               {/* Render all the Form.Item blocks here */}
               <Form.Item label="Dashboard">
                 {renderSwitch("dashboard")}
@@ -104,6 +106,9 @@ const Configuration = ({
               </Form.Item>
               <Form.Item label="Membership">
                 {renderSwitch("membership")}
+              </Form.Item>
+              <Form.Item label="Employees">
+                {renderSwitch("employees")}
               </Form.Item>
               <Form.Item label="Payments">
                 {renderSwitch("payments")}
@@ -118,18 +123,32 @@ const Configuration = ({
             </Form>
           </div>
         </Col>
-        <Col className="gutter-row" span={6}>
+        <Col className="gutter-row" span={24}>
+          <div
+            className="config-block"
+            style={{
+              backgroundColor: "white",
+              padding: "20px",
+              color: "black",
+              borderRadius:"48px"
+            }}
+          >
+            <h1>Email Template</h1>
+            <EmailTemplate/>
+          </div>
+        </Col>
+        {/* <Col className="gutter-row" span={6}>
           <div className="menu-sorting-container">
             <h1>Menu Sorting: </h1>
             <div className="menu-sorting-block">
-              {/* Ensure menuItems is never undefined */}
+              Ensure menuItems is never undefined
               <MenuSorting
                 menuItems={menuItems || []}
                 updateMenuItemsOrder={updateMenuItemsOrder}
               />
             </div>
           </div>
-        </Col>
+        </Col> */}
       </Row>
     </div>
   );

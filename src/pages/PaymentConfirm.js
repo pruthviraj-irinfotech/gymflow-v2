@@ -12,26 +12,29 @@ function PaymentConfirm({ isVisible, onClose, onConfirm, popupData, handlePopupC
                 <h2>Confirm Payment</h2>
                 <div className="modal-content">
 
-                    <label>Total Amount</label>
+                    <label style={{color:"black"}}>Total Amount</label>
                     <input
                         type="number"
                         name="totalAmount"
                         value={popupData.totalAmount}
                         onChange={handlePopupChange}
+                        style={{backgroundColor:"white", color:"black"}}
                     />
-                    <label>Amount Paid</label>
+                    <label style={{color:"black"}}>Amount Paid</label>
                     <input
                         type="number"
                         name="amountPaid"
                         value={popupData.amountPaid}
                         onChange={handlePopupChange}
+                        style={{backgroundColor:"white", color:"black"}}
                     />
-                    <label>Due Amount</label>
+                    <label style={{color:"black"}}>Due Amount</label>
                     <input
                         type="number"
                         name="due"
                         value={popupData.due}
                         onChange={handlePopupChange}
+                        style={{backgroundColor:"white", color:"black"}}
                     />
                 </div>
                 <div className="modal-actions">

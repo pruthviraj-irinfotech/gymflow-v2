@@ -67,11 +67,11 @@ const Modal1 = ({ visible, onClose }) => {
                             <div className="plan">
                                 <div style={{display:"flex"}}>
                                     <input style={{transform: "scale(0.7)"}} type="radio" name="plans"/>
-                                    <label style={{marginLeft:"-50px"}} htmlFor="bronze">Bronze - 6 months</label>
+                                    <label style={{marginLeft:"-50px",color:"black"}} htmlFor="bronze">Bronze - 6 months</label>
                                 </div>
                                 <div style={{display:"flex"}}>
                                     <input style={{transform: "scale(0.7)"}} type="radio" name="plans"/>
-                                    <label style={{marginLeft:"-50px"}} htmlFor="silver">Silver - 12 months</label>
+                                    <label style={{marginLeft:"-50px",color:"black"}} htmlFor="silver">Silver - 12 months</label>
                                 </div>
                             </div>
                         </div>
@@ -84,11 +84,11 @@ const Modal1 = ({ visible, onClose }) => {
                             <div className="plan">
                                 <div style={{display:"flex"}}>
                                     <input style={{transform: "scale(0.7)"}} type="radio" name="plans"/>
-                                    <label style={{marginLeft:"-50px"}} htmlFor="basic1">Basic - 1 month</label>
+                                    <label style={{marginLeft:"-50px",color:"black"}} htmlFor="basic1">Basic - 1 month</label>
                                 </div>
                                 <div style={{display:"flex"}}>
                                     <input style={{transform: "scale(0.7)"}} type="radio" name="plans"/>
-                                    <label style={{marginLeft:"-50px"}} htmlFor="basic2">Basic - 2 months</label>
+                                    <label style={{marginLeft:"-50px",color:"#black"}} htmlFor="basic2">Basic - 2 months</label>
                                 </div>
                             </div>
                         </div>
@@ -119,7 +119,7 @@ const Modal1 = ({ visible, onClose }) => {
                         onClick={handleClose}
                         id="submit"
                         style={{
-                            backgroundColor: "rgb(233,111,53)",
+                            backgroundColor: "#2E5077",
                             color: "white",
                             cursor: "pointer",
                         }}

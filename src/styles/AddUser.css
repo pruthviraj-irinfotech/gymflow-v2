@@ -11,7 +11,8 @@
 }
 
 .custom-select {
-    color: white;
+    color: black;
+    font-size: 18px;
 }
 
 .register-container .ant-input-textarea {

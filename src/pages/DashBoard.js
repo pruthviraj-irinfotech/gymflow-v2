@@ -71,7 +71,7 @@ function DashBoard() {
             </Col>
             <Col className="gutter-row" span={4}>
               <h3 className="card-header">Due</h3>
-              <div className="cards card-header-content-block">
+              <div className="cards card-header-block">
                 <p className="card-header-content">12</p>
               </div>
             </Col>

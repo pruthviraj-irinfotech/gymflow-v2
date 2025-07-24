@@ -3,8 +3,8 @@
     color: white; 
 }
 .ant-modal-title {
-    color: white !important;
-    background-color: black;
+    color: black !important;
+    background-color: white;
 }
 /* In your CSS file */
 .ant-modal-close-x {

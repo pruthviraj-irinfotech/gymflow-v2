@@ -18,23 +18,23 @@ const MultiSeriesPieChart = ({ junePercentage, mayPercentage }) => {
       labels: ["Progress", "May 2024 (Last Month)", "June 2024 (This Month)"],
       datasets: [
         {
-          backgroundColor: ["#f6e0d8"], // Off-white for "June 2024 (This Month)" - Outer Circle
-          borderColor: ["#f6e0d8"],
-          hoverBackgroundColor: ["#f6e0d8"],
+          backgroundColor: ["#2E5077"], // Off-white for "June 2024 (This Month)" - Outer Circle
+          borderColor: ["#2E5077"],
+          hoverBackgroundColor: ["#2E5077"],
           data: [junePercentage], // Percentage coverage for the outer circle
           circumference: juneAngle, // Angle in radians
         },
         {
-          backgroundColor: ["#F9B330"], // Yellow for "May 2024 (Last Month)" - Middle Circle
-          borderColor: ["#F9B330"],
-          hoverBackgroundColor: ["#F9B330"],
+          backgroundColor: ["#4DA1A9"], // Yellow for "May 2024 (Last Month)" - Middle Circle
+          borderColor: ["#4DA1A9"],
+          hoverBackgroundColor: ["#4DA1A9"],
           data: [mayPercentage], // Percentage coverage for the middle circle
           circumference: mayAngle, // Angle in radians
         },
         {
-          backgroundColor: ["#94471A"], // Dark orange for "Progress" - Inner Circle
-          borderColor: ["#94471A"],
-          hoverBackgroundColor: ["#94471A"],
+          backgroundColor: ["#79D7BE"], // Dark orange for "Progress" - Inner Circle
+          borderColor: ["#79D7BE"],
+          hoverBackgroundColor: ["#79D7BE"],
           data: [(junePercentage + mayPercentage) / 2], // Combined percentage for progress
           circumference: progressAngle, // Angle in radians
         },

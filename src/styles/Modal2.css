@@ -1,5 +1,5 @@
 .md2 .ant-modal-content {
-    background-color: #4e342e;
+    background-color: white;
 
 }
 
@@ -11,7 +11,7 @@
     justify-content: center;
     flex-direction: column;
     padding: 15px;
-    background-color: rgb(148, 101, 84);
+    background-color: #D1F8EF;
 }
 
 #n1 {
@@ -37,11 +37,11 @@
 }
 
 .select1 {
-    background-color: rgb(148, 101, 84);
+    background-color: white;
 }
 
 .select2 {
-    background-color: #A17464;
+    background-color: white;
 }
 
 .main2 {
@@ -53,8 +53,8 @@
 /* Default styles for the dropdown */
 select {
     /* border: 1px solid #ccc; */
-    background-color: rgb(148, 101, 84);
-    color: white;
+    background-color: white;
+    color: black;
     padding: 5px;
     border-radius: 4px;
     /* transition: all 0.3s ease; */
@@ -62,26 +62,26 @@ select {
 
 
 .dropdown-active {
-    border-color: yellow;
-    background-color: #B69082;
-    color: #BF9672;
+    border-color: white;
+    background-color: white;
+    color: black;
     outline: none;
 }
 
 .dropdown-active:hover {
-    color: orange;
+    color: black;
 }
 
 .ant-modal-content {
-    background-color: #7c4633;
-    color: white;
+    background-color: #A1E3F9;
+    color: black;
 
 }
 
 .ant-modal-content label,
 .ant-modal-content select,
 .ant-modal-content textarea {
-    color: white;
+    color: black;
 
 }
 
@@ -105,7 +105,7 @@ select option {
 
 select option:hover {
 
-    background-color: rgb(148, 101, 84);
+    background-color: #A1E3F9;
 
 }
 
@@ -138,7 +138,8 @@ select option:hover {
     justify-content: start;
 }
 .container-first,.n1,#n2{
-    background-color: #7C4633 !important;
+    background-color: #F6F4F0 !important;
+    border-radius: 14px;
 }
 
 #n2 {
@@ -172,7 +173,8 @@ margin-left: 35px;
 }
 
 .btn-notify {
-    background-color: #E96F35;
+    background-color: #2E5077;
+    color: white;
     border-radius: 15px;
     width: 70px;
     height: 30px;

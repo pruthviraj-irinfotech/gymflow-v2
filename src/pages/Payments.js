@@ -304,7 +304,7 @@ const Payments = () => {
 
   // Filter popover content
   const filterContent = (
-    <div style={{ width: '300px', padding: '16px' }}>
+    <div style={{ width: '300px', padding: '16px',color:"#3674B5" }}>
       <div style={{ marginBottom: '16px' }}>
         <Button 
           type="link" 
@@ -484,7 +484,7 @@ const Payments = () => {
         </Col>
         <Col span={6}>
           <div className="date-picker" style={{ marginTop: '15px' }}>
-            <label style={{ display: 'block', marginBottom: '5px' }}>From Date:</label>
+            <label style={{ display: 'block', marginBottom: '5px',color:"black" }}>From Date:</label>
             <DatePicker
               value={fromDate}
               onChange={setFromDate}
@@ -496,7 +496,7 @@ const Payments = () => {
         </Col>
         <Col span={6}>
           <div className="date-picker" style={{ marginTop: '15px' }}>
-            <label style={{ display: 'block', marginBottom: '5px' }}>To Date:</label>
+            <label style={{ display: 'block', marginBottom: '5px',color:"black" }}>To Date:</label>
             <DatePicker
               value={toDate}
               onChange={setToDate}
@@ -514,7 +514,7 @@ const Payments = () => {
               open={filterVisible}
               onOpenChange={setFilterVisible}
             >
-              <Button icon={<FilterOutlined />}>Filter</Button>
+              <Button icon={<FilterOutlined />} style={{color:"white",backgroundColor:"#2E5077"}}>Filter</Button>
             </Popover>
          
         </Col>

@@ -32,8 +32,8 @@ function PaymentAreaChart() {
       {
         label: "Page Views",
         data: [5000, 7500, 8000, 6000, 9000],
-        backgroundColor: "#7c46338c",
-        borderColor: "#7c46338c",
+        backgroundColor: "transparent",
+        borderColor: "#2E50778c",
         borderWidth: 2,
         fill: "start",
       },

@@ -65,18 +65,18 @@ const Modal2 = ({ visible, onClose, content }) => {
     };
 
     return (
-        <Modal visible={visible} onCancel={onClose} className="md2" footer={null}>
+        <Modal visible={visible} onCancel={onClose} className="md2" footer={null} >
             <div className="main2" style={{ borderRadius: "25px" }}>
-                <h2 style={{ color: "yellow" }}>Notify</h2>
-                <div className="container-first" style={{ backgroundColor: "#7C4633" }}>
+                <h2 style={{ color: "black" }}>Notify</h2>
+                <div className="container-first" >
                     <div style={{ width: "470px" }} className="n1" id="n1">
                         <div className="middle">
                             <div className="r1">
-                                <label htmlFor="Name">Name of customer :</label>
-                                <label htmlFor="Name" style={{ marginLeft: "7px" }}>ABC</label>
+                                <label htmlFor="Name" style={{color:"black"}}>Name of customer :</label>
+                                <label htmlFor="Name" style={{ marginLeft: "7px",color:"black" }}>ABC</label>
                             </div>
                             <div className="r2">
-                                <label style={{ marginTop: "5px", marginLeft: "2px" }}>
+                                <label style={{ marginTop: "5px", marginLeft: "2px",color:"black" }}>
                                     Notification type <span style={{ marginRight: "7px" }} />:
                                 </label>
                                 <select
@@ -109,12 +109,12 @@ const Modal2 = ({ visible, onClose, content }) => {
                                 }}
                             >
                                 <div>
-                                    <label style={{ paddingLeft: "30px" }}>Mobile number</label>
-                                    <label style={{ marginLeft: "15px" }}>:</label>
-                                    <label style={{ marginLeft: "15px" }}>+91 9110232822</label>
+                                    <label style={{ paddingLeft: "30px",color:"black" }}>Mobile number</label>
+                                    <label style={{ marginLeft: "15px",color:"black" }}>:</label>
+                                    <label style={{ marginLeft: "15px",color:"black" }}>+91 9110232822</label>
                                 </div>
                                 <div style={{ paddingLeft: "35px" }}>
-                                    <label style={{ marginRight: "5px" }}>Subscription type :</label>
+                                    <label style={{ marginRight: "5px",color:"black" }}>Subscription type :</label>
                                     <select
                                         className={`select2 ${activeDropdown === "subscription" ? "dropdown-active" : ""}`}
                                         onFocus={() => handleDropdownFocus("subscription")}
@@ -128,7 +128,7 @@ const Modal2 = ({ visible, onClose, content }) => {
                             </div>
                             <div className="n1" id="n3">
                                 <div style={{ display: "flex", alignItems: "center" }}>
-                                    <label style={{ paddingLeft: "40px", paddingRight: "15px" }}>Payment Amount :</label>
+                                    <label style={{ paddingLeft: "40px", paddingRight: "15px",color:"black" }}>Payment Amount :</label>
                                     {isEditingAmount ? (
                                         <>
                                             <input
@@ -136,12 +136,13 @@ const Modal2 = ({ visible, onClose, content }) => {
                                                 value={paymentAmount}
                                                 onChange={handleAmountChange}
                                                 style={{
-                                                    color: "white",
+                                                    color:"black" ,
                                                     borderRadius: "15px",
-                                                    border: "1px solid #B69083",
+                                                    border: "1px solid #2E5077",
                                                     outline: "none",
                                                     marginLeft: "5px",
-                                                    backgroundColor: "rgb(148,101,84)",
+                                                    paddingLeft:"15px",
+                                                    backgroundColor: "white",
                                                     width: "100px",
                                                 }}
                                             />
@@ -156,12 +157,12 @@ const Modal2 = ({ visible, onClose, content }) => {
                                         </>
                                     ) : (
                                         <>
-                                            <label>{paymentAmount}</label>
+                                            <label style={{color:"black"}}>{paymentAmount}</label>
                                             <EditOutlined
                                                 onClick={toggleEditAmount}
                                                 style={{
                                                     marginLeft: "10px",
-                                                    color: "blue",
+                                                    color: "#2E5077",
                                                     cursor: "pointer",
                                                 }}
                                             />
@@ -169,7 +170,7 @@ const Modal2 = ({ visible, onClose, content }) => {
                                     )}
                                 </div>
                                 <div style={{ display: "flex", alignItems: "center", marginTop: "10px" }}>
-                                    <label style={{ marginLeft: "40px", marginRight: "15px" }}>Additional Note :</label>
+                                    <label style={{ marginLeft: "40px", marginRight: "15px",color:"black" }}>Additional Note :</label>
                                     {isEditingNote ? (
                                         <>
                                             <input
@@ -177,11 +178,12 @@ const Modal2 = ({ visible, onClose, content }) => {
                                                 value={additionalNote}
                                                 onChange={handleNoteChange}
                                                 style={{
-                                                    color: "white",
+                                                    color:"black" ,
                                                     borderRadius: "15px",
-                                                    border: "1px solid #B69083",
+                                                    border: "1px solid #2E5077",
                                                     outline: "none",
-                                                    backgroundColor: "rgb(148,101,84)",
+                                                    paddingLeft:"15px",
+                                                    backgroundColor: "white",
                                                     width: "200px",
                                                 }}
                                             />
@@ -196,12 +198,12 @@ const Modal2 = ({ visible, onClose, content }) => {
                                         </>
                                     ) : (
                                         <>
-                                            <label>{additionalNote || "Enter additional note"}</label>
+                                            <label style={{color:"black"}}>{additionalNote || "Enter additional note"}</label>
                                             <EditOutlined
                                                 onClick={toggleEditNote}
                                                 style={{
                                                     marginLeft: "10px",
-                                                    color: "blue",
+                                                    color:"#2E5077",
                                                     cursor: "pointer",
                                                 }}
                                             />
@@ -215,7 +217,7 @@ const Modal2 = ({ visible, onClose, content }) => {
                 </div>
                 <div>
                     <div>
-                        <label>Message Preview: Dear XYZ,</label>
+                        <label style={{color:"black"}}>Message Preview: Dear XYZ,</label>
                     </div>
                     <div style={{ height: "10px" }} />
                     <div>
@@ -226,12 +228,12 @@ const Modal2 = ({ visible, onClose, content }) => {
                                     value={messagePreview}
                                     onChange={handleMessageChange}
                                     style={{
-                                        color: "white",
+                                        color:"black" ,
                                         borderRadius: "15px",
-                                        border: "1px solid #B69083",
+                                        border: "1px solid #2E5077",
                                         outline: "none",
-                                        marginLeft: "5px",
-                                        backgroundColor: "rgb(148,101,84)",
+                                        paddingLeft:"15px",
+                                        backgroundColor: "white",
                                         width: "90%",
                                     }}
                                 />
@@ -247,12 +249,12 @@ const Modal2 = ({ visible, onClose, content }) => {
                         ) : (
                             <>
                                 <div>
-                                    <label className="expire-label">{messagePreview}</label>
+                                    <label style={{color:"black"}} className="expire-label">{messagePreview}</label>
                                     <EditOutlined
                                         onClick={toggleEditMessage}
                                         style={{
                                             marginLeft: "10px",
-                                            color: "blue",
+                                            color:"#2E5077",
                                             cursor: "pointer",
                                         }}
                                     />

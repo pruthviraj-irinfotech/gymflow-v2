@@ -5,10 +5,11 @@ body {
 
 .logo-title {
   height: 120px;
-  color: #e96f35;
+  color: white;
   padding: 10px;
   display: flex;
   font-size: 16px;
+  background-color: #2E5077;
   /* margin-left: 4px; */
 }
 
@@ -18,13 +19,13 @@ body {
   top: -40px;
   left: 40px;
   z-index: 1;
-  border: 5px solid white;
+  border: 5px solid #F6F4F0;
 }
 
 .ant-layout-sider {
   border-top-right-radius: 80px;
-  border-bottom-right-radius: 60px;
-  background: #7c4633 !important;
+  border-bottom-right-radius: 80px;
+  background: #2E5077 !important;
   margin-top: 40px;
   margin-bottom: 50px;
   /* max-width: 245px !important;
@@ -45,20 +46,19 @@ body {
 }
 
 .ant-menu-root {
-  background: #7c4633 !important;
+  background: #2E5077 !important;
   font-size: 20px !important;
 }
 
 .ant-menu-item {
   color: white !important;
   /* border-bottom: 0.5px solid red; */
-  border-bottom: 1px solid brown;
+  border-bottom: 1px solid white;
   border-radius: 0px !important;
 }
 .ant-menu-item-selected {
-  /* background-color: rgb(94, 26, 26) !important; */
-  background-color: #7c4633 !important;
-  color: yellow !important;
+  background-color: white !important;
+  color: #2E5077 !important;
 }
 
 .ant-menu-item:last-child {
@@ -78,14 +78,15 @@ body {
 
 .block-heading {
   font-size: 18px !important;
-  color: #e96f35;
+  color: black;
 }
 .cards {
   height: 40px;
-  background-color: #7c4633;
+  background-color: white;
   height: 75px;
   border-radius: 10px;
-  color: white;
+  /* border: #A1E3F9 1px solid; */
+  color: black;
   justify-content: center !important; /* Centers content horizontally */
   align-items: center !important; /* Centers content vertically */
 }
@@ -108,7 +109,7 @@ body {
   /* height: 100vh; */
   flex-direction: column;
   /* align-items: flex-start; */
-  color: white;
+  color: black;
   /* margin-left: -50px; */
 }
 
@@ -119,7 +120,7 @@ body {
 
 .chart-block {
   /* background-color: rgba(0, 0, 255, 0.1); Blue transparent background */
-  background-color: #c0a7a770;
+  background-color: white;
   padding: 20px;
   border-radius: 15px;
   box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); /* Shadow effect */
@@ -144,15 +145,15 @@ body {
 }
 
 .brown {
-  background-color: brown;
+  background-color: #2E5077;
 }
 
 .yellow {
-  background-color: yellow;
+  background-color: #4DA1A9;
 }
 
 .antiquewhite {
-  background-color: #f6e0d8;
+  background-color: #79D7BE;
 }
 
 .color-dots {
@@ -195,7 +196,7 @@ body {
 /* Report.css ends */
 
 .ant-card .pending-block {
-  background-color: #f6e0d8 !important;
+  background-color: white !important;
 }
 .pending-block {
   /* background-color: #f6e0d8 !important; */
@@ -203,7 +204,8 @@ body {
 }
 
 .ant-card {
-  background-color: #f6e0d8;
+  background-color: white;
+  /* border: #A1E3F9 1px solid; */
   /* margin-bottom: 20px; */
 }
 .pending-renewal-container {
@@ -296,7 +298,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url("/public/assets/athletic-person-exercising-working-out.png");
+  /* background-image: url("/public/assets/athletic-person-exercising-working-out.png"); */
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
@@ -310,9 +312,9 @@ body {
 }
 
 .payment-container .ant-card {
-  background-color: #c0a7a770 !important;
-  border-color: #c0a7a770 !important;
-  color: white !important;
+  background-color: white !important;
+  /* border-color: #A1E3F9 !important; */
+  color: black !important;
   border-color: none;
 }
 
@@ -326,7 +328,7 @@ body {
 }
 
 .card-header {
-  color: #e96f35;
+  color: black;
   margin-bottom: 0px;
 }
 
@@ -350,12 +352,12 @@ body {
   /* transform: translateY(-50%); */
   font-size: 28px !important;
   margin-bottom: 10px !important;
-  margin-top: 15px;
+  margin-top: 10px;
 }
 
 .tips .card-header-content {
-  /* margin-bottom: 10px !important; */
-  /* margin-top: 15px !important; */
+  margin-bottom: 10px !important;
+  margin-top: 10px !important;
   font-size: 16px !important;
 }
 
@@ -391,6 +393,11 @@ body {
 
 }
 
+.card-header-block {
+  padding: 20px;
+  padding-top: 4px;
+  margin-top: 15px;
+}
 .card-header-block.tips {
   padding: 20px;
   padding-top: 4px;
@@ -398,7 +405,7 @@ body {
 }
 
 .main-layout {
-  background: none;
+  background: #F6F4F0;
 }
 
 #myChart {
@@ -427,16 +434,19 @@ body {
   border-color: #7c4633 !important;
   color: white !important;
 }
-
+.popover-item{
+  color: black ;
+  margin-left: 4px;
+}
 .popover-item:hover {
   color: blue !important;
   cursor: pointer;
 }
 
 .margin {
-  background-color: yellow;
+  background-color: #2E5077;
   /* border-color: yellow; */
-  border-color: yellow;
+  border-color: #2E5077;
 }
 
 .ant-popover-inner:has(.logo-pop-content) {
@@ -447,7 +457,7 @@ body {
     /* Shadow to the left */ 0 5px 10px rgba(0, 0, 0, 0.2),
     /* Shadow to the bottom */ 0 -5px 10px rgba(0, 0, 0, 0.2); /* Shadow to the top */
   border-radius: 4px; /* Optional: Add border radius for rounded corners */
-  border: 1px solid brown;
+  border: 1px solid #2E5077;
   width: 150px;
 }
 
@@ -540,12 +550,13 @@ body {
 }
 
 .heading {
-  color: white;
-  font-size: 18px;
+  color: black;
+  font-size: 24px;
 }
 
 .ant-form-item .ant-form-item-label > label {
-  color: #e96f35;
+  color: black;
+  font-size: 20px;
 }
 
 /* adduser css ends */
@@ -774,19 +785,28 @@ body {
 
 .ant-input-outlined,
 .ant-picker-outlined {
-  background: #c0a7a770 !important;
-  border-color: #c0a7a770 !important;
-  color: white;
+  background: white!important;
+  border-color: white;
+  color: black;
   /* margin-right: 500px; */
 }
-
+.ant-input-search-button{
+  background-color: white;
+  color: black;
+  border-color: white !important;
+}
+.ant-input-group-addon {
+  background: white !important;
+  border-color: white !important;
+  color: black;
+}
 .ant-table-wrapper .ant-table-tbody > tr > td {
   border-color: transparent;
 }
 
 .ant-select-outlined:not(.ant-select-customize-input) .ant-select-selector {
-  border: 1px solid #c0a7a770 !important;
-  background: #c0a7a770 !important;
+  border: 1px solid white !important;
+  background: white !important;
 }
 
 .ant-checkbox-wrapper {
@@ -961,6 +981,8 @@ body {
 }
 
 .ant-btn-primary {
+  background-color: #2E5077;
+  color: white;
 }
 
 .membership-info table tr {
@@ -1021,6 +1043,7 @@ body {
 }
 
 .payment-chart-heading {
+  color: black;
   position: relative;
   /* top: 10px; */
   /* left: 10px; */
@@ -1150,6 +1173,7 @@ body {
 }
 
 .menu-sorting-container {
+  color: black;
   position: relative;
   /* left: -350px; */
   z-index: 9999;
@@ -1157,7 +1181,9 @@ body {
 }
 
 .configuration-row {
-  background-color: #7c4633;
+  background-color: white;
+  border-radius: 48px;
+  margin-top: 48px;
 }
 .menu-sorting-block {
   background-color: #7c4633c3;
@@ -1222,7 +1248,7 @@ body {
 .search-bar-container h1 {
   font-size: 24px;
   margin-right: 20px; /* Space between h1 and input */
-  color: white !important; /* Match the text color */
+  color: black !important; /* Match the text color */
 }
 
 .search-bar input {
@@ -1281,12 +1307,12 @@ body {
 }
 
 .renew-button {
-  background-color: #e96f35;
+  background-color: #2E5077;
   color: white !important;
 }
 
 .notify-button {
-  background-color: #4d4d4d;
+  background-color: #2E5077;
   color: white !important;
 }
 
@@ -1397,7 +1423,7 @@ body {
 
 .login-form-block {
   text-align: center;
-  background-color: #7c46338c;
+  background-color: #2E5077;
   border-radius: 15px;
   padding: 20px;
   margin-top: 150px;
@@ -1409,22 +1435,24 @@ body {
   top: -40px;
   left: 40px;
   z-index: 1;
-  border: 5px solid white;
+  border: 5px solid #F6F4F0;
 }
 
 .login-submit {
-  background-color: rgba(255, 255, 0, 0.332);
-  color: white;
+  background-color: white;
+  color: black;
 }
 
 .sendOtp-btn {
-  color: darkgreen;
+  color: black;
   background-color: white;
+  border: #A1E3F9;
 }
 
 .google-login {
   display: flex;
   gap: 50px;
+  color: black;
 }
 
 .nsm7Bb-HzV7m-LgbsSe {
@@ -1437,4 +1465,15 @@ body {
 }
 .dashboard-row{
   height: 75vh;
+}
+
+.ant-modal-title{
+  padding: 10px;
+}
+.ant-modal-close-icon{
+  padding: 5px;
+  background-color: #2E5077;
+}
+.ant-modal-close{
+  margin: 15px;
 }

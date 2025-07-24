@@ -22,6 +22,7 @@ import LoginPage from "./pages/LoginPage";
 import MyAccount from "./pages/MyAccount";
 import Members from "./pages/Members";
 import MenuSorting1 from "./pages/MenuSorting1";
+import Employees from "./pages/Employees";
 
 function App() {
   const [config, setConfig] = useState({
@@ -45,6 +46,7 @@ function App() {
     offerDiscountMembership: true,
     description: true,
     attendance: true,
+    employees: true,
   });
 
   const updateMenuItemsOrder = (newOrder) => {
@@ -72,20 +74,24 @@ function App() {
         key: "4",
         label: <Link to="/membership">MEMBERSHIP</Link>,
       },
-      config.payments && {
+      config.employees && {
         key: "5",
+        label: <Link to="/employees">EMPLOYEES</Link>,
+      },
+      config.payments && {
+        key: "6",
         label: <Link to="/payments">PAYMENTS</Link>,
       },
       config.paymentReport1 && {
-        key: "6",
+        key: "7",
         label: <Link to="/payment-report1">PAYMENT REPORT</Link>,
       },
       config.attendance && {
-        key: "7",
+        key: "8",
         label: <Link to="/attendance">ATTENDANCE</Link>,
       },
       {
-        key: "8",
+        key: "9",
         label: <Link to="/login">Log out</Link>,
       },
     ].filter(Boolean);
@@ -133,6 +139,7 @@ function App() {
           <Route path="/add-membership-form" element={<AddMembershipForm />} />
           <Route path="/add-category" element={<AddCategory />} />
           <Route path="/menu-sorting" element={<MenuSorting1 />} />
+          <Route path="/employees" element={<Employees/>} />
         </Route>
       </Routes>
       <ToastContainer />

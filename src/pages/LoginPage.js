@@ -172,27 +172,27 @@ function LoginPage() {
             <Form
               className="login-form"
               name="basic"
-              labelCol={{ span: 12 }}
+              labelCol={{ span: 10 }}
               wrapperCol={{ span: 6 }}
               initialValues={{ remember: true }}
               onFinish={onFinish}
               onFinishFailed={onFinishFailed}
               autoComplete="off"
             >
-              <Form.Item
-                label="Enter Mobile Number"
-                name="username"
-                rules={[
-                  {
-                    required: true,
-                    message: "Please input your Mobile Number!",
-                  },
-                ]}
-              >
-                <Input style={{ width: "100%" }}/>
-              </Form.Item>
-
               {loginMethod === "password" && (
+                <>
+                <Form.Item
+                  label="Enter Email"
+                  name="username"
+                  rules={[
+                    {
+                      required: true,
+                      message: "Please input your Email!",
+                    },
+                  ]}
+                >
+                  <Input style={{ width: "100%" }}/>
+                </Form.Item>
                 <Form.Item
                   label="Password"
                   name="password"
@@ -205,10 +205,23 @@ function LoginPage() {
                 >
                   <Input.Password style={{ width: "100%" }}/>
                 </Form.Item>
+                </>
               )}
 
               {loginMethod === "otp" && (
                 <>
+                  <Form.Item
+                    label="Enter Mobile Number"
+                    name="username"
+                    rules={[
+                      {
+                        required: true,
+                        message: "Please input your Mobile Number!",
+                      },
+                    ]}
+                  >
+                    <Input style={{ width: "100%" }}/>
+                  </Form.Item>
                   <Form.Item>
                     <Button
                       className="sendOtp-btn"
@@ -234,7 +247,7 @@ function LoginPage() {
               )}
 
               {loginMethod === "password" && (
-                <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
+                <Form.Item wrapperCol={{ offset: 8, span: 13 }}>
                   <Button
                     type="link"
                     onClick={() => setForgotPasswordModal(true)}
@@ -247,14 +260,14 @@ function LoginPage() {
 
               <div className="google-login">
                 <div>
-                  <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
+                  <Form.Item wrapperCol={{ offset: 4, span: 16 }}>
                     <Button
                       htmlType="submit"
                       className="login-submit"
                       style={{
                         alignItems: "center",
                         padding: "20px",
-                        marginLeft: "185px",
+                        marginLeft: "155px",
                         borderColor: "transparent",
                       }}
                     >
@@ -264,7 +277,7 @@ function LoginPage() {
                 </div>
                 <div className="google-block">
                   <GoogleOAuthProvider clientId={CLIENT_ID}>
-                    <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
+                    <Form.Item wrapperCol={{ offset: 1, span: 16 }}>
                       <GoogleLogin
                         onSuccess={onGoogleLoginSuccess}
                         onError={onGoogleLoginError}
@@ -312,14 +325,14 @@ function LoginPage() {
         {forgotPasswordStep === "phone" && (
           <Form layout="vertical">
             <Form.Item label="Mobile Number">
-              <Input placeholder="Enter your mobile number" />
+              <Input placeholder="Enter your mobile number" style={{border:"black 1px solid"}} />
             </Form.Item>
             <Form.Item>
               <Button 
                 type="primary" 
                 onClick={fnSendForgotPasswordOtp}
                 disabled={forgotOtpSent}
-                style={{ width: "100%" }}
+                style={{ width: "100%",backgroundColor:"#A1E3F9", color:"black" }}
               >
                 {forgotOtpSent ? "OTP Sent" : "Send OTP"}
               </Button>
@@ -331,13 +344,14 @@ function LoginPage() {
                     value={forgotOtpInput}
                     onChange={(e) => setForgotOtpInput(e.target.value)}
                     placeholder="Enter 6-digit OTP"
+                    style={{border:"black 1px solid"}}
                   />
                 </Form.Item>
                 <Form.Item>
                   <Button
                     type="primary"
                     onClick={fnValidateForgotPasswordOtp}
-                    style={{ width: "100%" }}
+                    style={{ width: "100%",backgroundColor:"#A1E3F9", color:"black" }}
                   >
                     Verify OTP
                   </Button>
@@ -354,6 +368,7 @@ function LoginPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Enter new password"
+                style={{border:"black 1px solid"}}
               />
             </Form.Item>
             <Form.Item label="Confirm Password">
@@ -361,13 +376,14 @@ function LoginPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm new password"
+                style={{border:"black 1px solid"}}
               />
             </Form.Item>
             <Form.Item>
               <Button
                 type="primary"
                 onClick={fnResetPassword}
-                style={{ width: "100%" }}
+                style={{ width: "100%",backgroundColor:"#A1E3F9", color:"black" }}
               >
                 Reset Password
               </Button>

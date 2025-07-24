@@ -14,7 +14,7 @@ function MyAccount() {
       <Row gutter={1} className="configuration-row">
         <Col className="gutter-row" span={8}></Col>
         <Col className="gutter-row" span={8}>
-          <h2>My Account</h2>
+          <h2 style={{color:"black"}}>My Account</h2>
           <Content
             style={{
               display: "flex",
@@ -37,18 +37,22 @@ function MyAccount() {
                 name="gymName"
                 initialValue="Gaayan Fitness"
               >
-                <Input />
+                <Input style={{color:"black",border:"1px solid black"}}/>
               </Form.Item>
               <Form.Item
                 label="Mobile Number :"
                 name="mobileNumber"
                 initialValue="9988776655"
               >
-                <Input />
+                <Input style={{color:"black",border:"1px solid black"}}/>
               </Form.Item>
               <Form.Item label="Logo :" name="logo">
                 <Upload name="logo" listType="picture" maxCount={1}>
-                  <Button icon={<UploadOutlined />}>Choose image</Button>
+                  <Button icon={<UploadOutlined />} style={{
+                    backgroundColor: "#2E5077",
+                    color: "white",
+                    borderColor: "#2E5077",
+                  }}>Choose image</Button>
                 </Upload>
               </Form.Item>
               <Form.Item>
@@ -60,17 +64,12 @@ function MyAccount() {
                   htmlType="submit"
                   block
                   style={{
-                    backgroundColor: "#ffffff",
-                    color: "#000000",
-                    borderColor: "#ffffff",
+                    backgroundColor: "#2E5077",
+                    color: "white",
+                    borderColor: "#2E5077",
                   }}
                 >
                   Update Password
-                </Button>
-              </Form.Item>
-              <Form.Item>
-                <Button type="default" block>
-                  Reset Password
                 </Button>
               </Form.Item>
             </Form>

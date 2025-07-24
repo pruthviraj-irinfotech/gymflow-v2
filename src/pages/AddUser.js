@@ -136,9 +136,9 @@ function AddUser() {
                     message: "Please input your firstname!",
                   },
                 ]}
-                style={{ display: "inline-block", width: "calc(50% - 12px)" }}
+                style={{ display: "inline-block", width: "calc(50% - 12px)"}}
               >
-                <Input placeholder="FirstName" />
+                <Input placeholder="First Name"/>
               </Form.Item>
 
               <Form.Item
@@ -152,7 +152,7 @@ function AddUser() {
                 ]}
                 style={{ display: "inline-block", width: "calc(50% - 12px)" }}
               >
-                <Input placeholder="LastName" />
+                <Input placeholder="Last Name" />
               </Form.Item>
 
               <Form.Item
@@ -165,6 +165,7 @@ function AddUser() {
                     message: "Please input your gender",
                   },
                 ]}
+                style={{ display: "inline-block", width: "calc(50% - 12px)" }}
               >
                 <Select placeholder={<SearchOutlined />}>
                   <Option value="male">Male</Option>
@@ -173,7 +174,9 @@ function AddUser() {
                   <Option value="other">Prefer not to say</Option>
                 </Select>
               </Form.Item>
-              <Form.Item name="dob" label="Date of Birth:"rules={[
+              <Form.Item name="dob" label="Date of Birth:"
+              style={{ display: "inline-block", width: "calc(50% - 12px)" }}
+              rules={[
                   {
                     required: true,
                     message: "Please input your DOB!",
@@ -238,7 +241,7 @@ function AddUser() {
                   },
                 ]}
               >
-                <Input placeholder="" />
+                <Input placeholder="Enter your email" />
               </Form.Item>
               <div className="break"></div>
 
@@ -252,7 +255,7 @@ function AddUser() {
                   },
                 ]}
               >
-                <Input.TextArea />
+                <Input.TextArea placeholder="Enter your current address"/>
               </Form.Item>
 
               <Form.Item name="city" label="City"rules={[
@@ -261,7 +264,7 @@ function AddUser() {
                     message: "Please input your city!",
                   },
                 ]}>
-                <Input />
+                <Input placeholder="Enter your city"/>
               </Form.Item>
 
               <Form.Item name="state" label="State"rules={[
@@ -328,11 +331,11 @@ function AddUser() {
                   { required: true, message: "Please input your permanent address!" },
                 ]}
               >
-                <Input.TextArea />
+                <Input.TextArea placeholder="Enter your current address" />
               </Form.Item>
 
               <Form.Item name="permanentCity" label="City" className="custom-select">
-                <Input />
+                <Input placeholder="Enter your city" />
               </Form.Item>
 
               <Form.Item name="permanentState" label="State">
@@ -364,10 +367,10 @@ function AddUser() {
             </Form.Item>
             <div className="btns" style={{ width: "20px" }}>
 
-              <Button className="btn" style={{ backgroundColor: "#7B4C38", fontSize: "20px", Width: "20px" }} type="primary" danger >
+              <Button className="btn" style={{ backgroundColor: "#2E5077",color:"white", fontSize: "20px", Width: "20px" }} type="primary" danger >
                 RESET
               </Button>
-              <Button type="primary" htmlType="submit" className="submitBtn btn" style={{ backgroundColor: "#452F2A", fontSize: "20px" }}>
+              <Button type="primary" htmlType="submit" className="submitBtn btn" style={{ backgroundColor: "#2E5077", fontSize: "20px",color:"white" }}>
                 <Link to="/add-user-next-page">Next</Link>
               </Button>
             </div>

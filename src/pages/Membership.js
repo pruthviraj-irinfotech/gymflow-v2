@@ -84,12 +84,12 @@ function Membership() {
           <img
             src="assets/sport.png"
             alt="Description"
-            style={{ width: "60%", height: "auto" }}
+            style={{ width: "70%", height: "auto",backgroundColor:"#2E5077",padding:"20px",borderRadius:"20px" }}
           />
           <img
             src="assets/badge-two.png"
             alt="Description"
-            style={{ width: "60%", height: "auto" }}
+            style={{ width: "70%", height: "auto",backgroundColor:"#2E5077",padding:"20px",borderRadius:"20px" }}
           />
         </Col>
         <Col className="gutter-row" span={18}>
@@ -98,8 +98,8 @@ function Membership() {
             style={{
               marginBottom: "20px",
               float: "right",
-              background: "yellow",
-              color: "black" // Added for better visibility on yellow background
+              background: "#2E5077",
+              color: "white"
             }}
             onClick={handleAddClick}
           >
@@ -111,9 +111,9 @@ function Membership() {
           {!showAddForm &&
             memberships.map((membership, index) => (
               <div key={index} className="membership-card">
-                <div className="membership-info">
-                  <h2>Name of Membership: {membership.name}</h2>
-                  <table>
+                <div style={{backgroundColor:"white",padding:"20px", borderRadius:"20px"}} className="membership-info">
+                  <h2 style={{color:"black", fontSize:"24px"}}>Name of Membership: {membership.name}</h2>
+                  <table style={{color:"black", fontSize:"18px"}}>
                     <tbody>
                       <tr>
                         <th>Date Created:</th>
@@ -153,8 +153,8 @@ function Membership() {
                     style={{ 
                       marginBottom: "10px", 
                       marginRight: "10px",
-                      background: "yellow",
-                      color: "black"
+                      background: "#2E5077",
+                      color: "white"
                     }}
                     onClick={() => handleEdit(index)}
                   >
@@ -164,7 +164,8 @@ function Membership() {
                     type="primary"
                     style={{ 
                       marginBottom: "10px", 
-                      background: "#e96f35" 
+                      background: "#2E5077", 
+                      color: "white"
                     }}
                     onClick={() => handleDelete(index)}
                   >

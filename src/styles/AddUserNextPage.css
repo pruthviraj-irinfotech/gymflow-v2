@@ -101,7 +101,7 @@ select {
 
 .btn {
     border: none;
-    background-color: transparent;
+    /* background-color: transparent; */
     min-width: 150px;
     min-height: 50px;
 }

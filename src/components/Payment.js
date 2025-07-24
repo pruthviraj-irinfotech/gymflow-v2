@@ -18,7 +18,7 @@ const Payment = ({ item, onClick }) => (
         </div>
         <div className="payment-amount-block">
           <div>Amount</div>
-          <div>₹ {item.amount}</div>
+          <div>{item.amount}</div>
         </div>
       </div>
     </Card>

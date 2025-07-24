@@ -22,16 +22,16 @@
 
 
 .main {
-    background: #7C4633;
-    color: white;
+    /* background: white; */
+    color: black;
 }
 
 .btn {
     padding: 12px 12px;
-    outline: yellow;
-    border: 2px solid white;
+    /* outline: #3674B5; */
+    border: 1px solid #3674B5;
     border-radius: 5px;
-    background: #7C4633;
+    background-color: #2E5077;
     color: white;
 }
 
@@ -63,7 +63,8 @@
 }
 
 .btn:hover {
-    color: yellow;
+    color: black;
+    background-color: #F6F4F0;
 }
 
 .renew-modal {
@@ -72,13 +73,13 @@
 }
 
 .custom-modal .ant-modal-content {
-    background-color: #7C4633;
+    background-color: white;
 
 }
 
 .custom-modal .ant-modal-title {
-    background-color: #7C4633;
-    color: white;
+    background-color: #A1E3F9;
+    color: #3674B5;
 
 }
 
@@ -107,8 +108,10 @@
 }
 
 .active {
-    color: yellow;
-    border-color: yellow;
+    /* color: #3674B5; */
+    border-color: #F6F4F0;
+    color: black;
+    background-color: #F6F4F0;
 }
 
 .orng {
@@ -134,7 +137,7 @@
 
 .btn,.btn.active {
     font-weight: bold;
-    border: 2px solid white;
+    border: 2px solid #3674B5;
     outline: none;
 }
 ant-modal-content

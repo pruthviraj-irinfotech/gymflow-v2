@@ -44,7 +44,7 @@ const PendingRenewal = ({ item }) => {
             <Button
               className="btn-renew"
               type="primary"
-              style={{ backgroundColor: "#7c4633", borderColor: "#7c4633" }}
+              style={{ backgroundColor: "#2E5077", borderColor: "#2E5077",color: "white" }}
               onClick={handleShowModal1}
             >
               Renew

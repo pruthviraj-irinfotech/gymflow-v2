@@ -1,11 +1,14 @@
 import React, { useState } from "react";
-import { Col, DatePicker, Row, Button, Modal, Table, Space, Input, Dropdown, Menu } from "antd";
-import { DownloadOutlined, FileExcelOutlined, FileTextOutlined } from "@ant-design/icons";
+import { Col, DatePicker, Row, Button, Modal, Table, Space, Input, Dropdown, Menu, Select } from "antd";
+import { DownloadOutlined, FileExcelOutlined, FileTextOutlined, CalendarOutlined } from "@ant-design/icons";
 import AttendanceChart from "../components/AttendanceChart";
 import "../styles/theme.css";
 import * as XLSX from 'xlsx';
+import dayjs from 'dayjs';
 
 const { Search } = Input;
+const { RangePicker } = DatePicker;
+const { Option } = Select;
 
 const dataRecords = [
   {
@@ -67,8 +70,11 @@ const dataRecords = [
 function Attendance() {
   const [fromDate, setFromDate] = useState(null);
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isExportModalVisible, setIsExportModalVisible] = useState(false);
   const [chartKey, setChartKey] = useState(0);
   const [searchText, setSearchText] = useState("");
+  const [exportTimeRange, setExportTimeRange] = useState('today');
+  const [customDateRange, setCustomDateRange] = useState([null, null]);
 
   // Function to parse date from the custom format (DD-MM-YY H:MM AM/PM)
   const parseCustomDate = (dateString) => {
@@ -83,9 +89,7 @@ function Attendance() {
       adjustedHour = 0;
     }
     
-    // Assuming year is in 2-digit format and it's 20XX
     const fullYear = 2000 + parseInt(year);
-    
     return new Date(fullYear, parseInt(month) - 1, parseInt(day), adjustedHour, parseInt(minute));
   };
 
@@ -96,23 +100,65 @@ function Attendance() {
     )
   );
 
+  // Filter data based on date range
+  const getFilteredDataByDate = () => {
+    const today = new Date();
+    let startDate, endDate;
+
+    switch (exportTimeRange) {
+      case 'today':
+        startDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        endDate = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 23, 59, 59);
+        break;
+      case 'last15days':
+        startDate = new Date(today.getTime() - (15 * 24 * 60 * 60 * 1000));
+        endDate = today;
+        break;
+      case 'custom':
+        if (customDateRange[0] && customDateRange[1]) {
+          startDate = customDateRange[0].toDate();
+          endDate = customDateRange[1].toDate();
+        } else {
+          return filteredData; // Return all data if no custom range selected
+        }
+        break;
+      default:
+        return filteredData;
+    }
+
+    return filteredData.filter(record => {
+      const recordDate = parseCustomDate(record.attendancedatetime);
+      return recordDate >= startDate && recordDate <= endDate;
+    });
+  };
+
+  // Generate date range for Excel headers
+  const generateDateRange = (startDate, endDate) => {
+    const dates = [];
+    const current = new Date(startDate);
+    
+    while (current <= endDate) {
+      dates.push(new Date(current));
+      current.setDate(current.getDate() + 1);
+    }
+    
+    return dates;
+  };
+
   // Handle attendance status toggle
   const handleStatusToggle = (record) => {
-    // This would normally update the backend
     console.log(`Toggling status for ${record.name}`);
   };
 
   // Function to convert data to CSV format
   const exportToCSV = () => {
+    const dateFilteredData = getFilteredDataByDate();
     const currentDate = new Date().toLocaleDateString();
     const headers = ['User ID', 'Name', 'Membership', 'Attendance Date & Time', 'Status'];
     
-    // Create CSV content
     const csvContent = [
-      // Header row
       headers.join(','),
-      // Data rows
-      ...filteredData
+      ...dateFilteredData
         .sort((a, b) => parseCustomDate(b.attendancedatetime) - parseCustomDate(a.attendancedatetime))
         .map(record => [
           record.userid,
@@ -123,7 +169,6 @@ function Attendance() {
         ].join(','))
     ].join('\n');
 
-    // Create and download CSV file
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     const url = URL.createObjectURL(blob);
@@ -133,62 +178,136 @@ function Attendance() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setIsExportModalVisible(false);
   };
 
-  // Function to convert data to XLSX format
+  // Function to convert data to XLSX format (Timeline format)
   const exportToXLSX = () => {
-    const currentDate = new Date().toLocaleDateString();
+    const dateFilteredData = getFilteredDataByDate();
+    const currentDate = new Date();
     
-    // Prepare data for XLSX
-    const worksheetData = [
-      // Header row
-      ['User ID', 'Name', 'Membership', 'Attendance Date & Time', 'Status'],
-      // Data rows
-      ...filteredData
-        .sort((a, b) => parseCustomDate(b.attendancedatetime) - parseCustomDate(a.attendancedatetime))
-        .map(record => [
-          record.userid,
-          record.name,
-          record.membership,
-          record.attendancedatetime,
-          record.status
-        ])
-    ];
+    // Determine date range based on selection
+    let startDate, endDate;
+    switch (exportTimeRange) {
+      case 'today':
+        startDate = endDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+        break;
+      case 'last15days':
+        startDate = new Date(currentDate.getTime() - (15 * 24 * 60 * 60 * 1000));
+        endDate = currentDate;
+        break;
+      case 'custom':
+        if (customDateRange[0] && customDateRange[1]) {
+          startDate = customDateRange[0].toDate();
+          endDate = customDateRange[1].toDate();
+        } else {
+          startDate = endDate = currentDate;
+        }
+        break;
+      default:
+        startDate = endDate = currentDate;
+    }
 
+    const dateRange = generateDateRange(startDate, endDate);
+    
     // Create workbook and worksheet
     const wb = XLSX.utils.book_new();
+    
+    // Create timeline format similar to the image
+    const worksheetData = [];
+    
+    // Title row
+    worksheetData.push(['Custom Report Timeline', currentDate.toLocaleDateString()]);
+    worksheetData.push([]); // Empty row
+    
+    // Header row with dates
+    const headerRow = ['S.No', 'Name'];
+    dateRange.forEach(date => {
+      const monthDay = `${date.toLocaleDateString('en-US', { month: 'short' })}-${date.getDate().toString().padStart(2, '0')}`;
+      headerRow.push(monthDay);
+    });
+    worksheetData.push(headerRow);
+    
+    // Get unique users
+    const uniqueUsers = [...new Set(dateFilteredData.map(record => record.name))];
+    
+    // Create attendance grid
+    uniqueUsers.forEach((userName, index) => {
+      const row = [index + 1, userName];
+      
+      // For each date, check if user was present
+      dateRange.forEach(date => {
+        const dateStr = date.toLocaleDateString('en-GB', { 
+          day: '2-digit', 
+          month: '2-digit', 
+          year: '2-digit' 
+        });
+        
+        const attendanceRecord = dateFilteredData.find(record => {
+          const recordDate = parseCustomDate(record.attendancedatetime);
+          return record.name === userName && 
+                 recordDate.toDateString() === date.toDateString();
+        });
+        
+        if (attendanceRecord) {
+          row.push(attendanceRecord.status === 'Present' ? 'P' : 'A');
+        } else {
+          row.push(''); // Empty cell for no record
+        }
+      });
+      
+      worksheetData.push(row);
+    });
+    
+    // Add empty rows for remaining slots (up to 20 as shown in image)
+    for (let i = uniqueUsers.length; i < 20; i++) {
+      const emptyRow = [i + 1, ''];
+      dateRange.forEach(() => emptyRow.push(''));
+      worksheetData.push(emptyRow);
+    }
+    
+    // Add summary rows
+    worksheetData.push([]); // Empty row
+    const totalPresentRow = ['Total Present'];
+    const totalAbsentRow = ['Total Absent'];
+    
+    dateRange.forEach(date => {
+      const dateStr = date.toLocaleDateString('en-GB', { 
+        day: '2-digit', 
+        month: '2-digit', 
+        year: '2-digit' 
+      });
+      
+      const dayRecords = dateFilteredData.filter(record => {
+        const recordDate = parseCustomDate(record.attendancedatetime);
+        return recordDate.toDateString() === date.toDateString();
+      });
+      
+      const presentCount = dayRecords.filter(r => r.status === 'Present').length;
+      const absentCount = dayRecords.filter(r => r.status === 'Absent').length;
+      
+      totalPresentRow.push(presentCount || '');
+      totalAbsentRow.push(absentCount || '');
+    });
+    
+    worksheetData.push(totalPresentRow);
+    worksheetData.push(totalAbsentRow);
+    
+    // Create worksheet
     const ws = XLSX.utils.aoa_to_sheet(worksheetData);
     
-    // Add summary data
-    const presentCount = filteredData.filter(r => r.status === 'Present').length;
-    const absentCount = filteredData.filter(r => r.status === 'Absent').length;
-    const attendanceRate = Math.round((presentCount / filteredData.length) * 100);
-    
-    // Add summary at the bottom
-    const summaryStartRow = worksheetData.length + 2;
-    XLSX.utils.sheet_add_aoa(ws, [
-      ['Summary Statistics'],
-      ['Total Records', filteredData.length],
-      ['Present', presentCount],
-      ['Absent', absentCount],
-      ['Attendance Rate', `${attendanceRate}%`],
-      ['Report Generated', currentDate]
-    ], { origin: `A${summaryStartRow}` });
-
     // Set column widths
-    ws['!cols'] = [
-      { wch: 10 }, // User ID
-      { wch: 15 }, // Name
-      { wch: 12 }, // Membership
-      { wch: 20 }, // Attendance Date & Time
-      { wch: 10 }  // Status
-    ];
-
+    const colWidths = [{ wch: 6 }, { wch: 15 }]; // S.No and Name columns
+    dateRange.forEach(() => colWidths.push({ wch: 8 })); // Date columns
+    ws['!cols'] = colWidths;
+    
     // Add worksheet to workbook
-    XLSX.utils.book_append_sheet(wb, ws, 'Attendance Report');
-
+    XLSX.utils.book_append_sheet(wb, ws, 'Attendance Timeline');
+    
     // Download file
-    XLSX.writeFile(wb, `attendance_report_${currentDate.replace(/\//g, '-')}.xlsx`);
+    const fileName = `attendance_timeline_${exportTimeRange}_${currentDate.toLocaleDateString().replace(/\//g, '-')}.xlsx`;
+    XLSX.writeFile(wb, fileName);
+    setIsExportModalVisible(false);
   };
 
   // Columns with sorting functionality
@@ -287,14 +406,19 @@ function Attendance() {
     setSearchText(value);
   };
 
+  const handleShowExportModal = () => {
+    setIsExportModalVisible(true);
+  };
+
+  const handleHideExportModal = () => {
+    setIsExportModalVisible(false);
+  };
+
   // Export dropdown menu
   const exportMenu = (
     <Menu>
-      <Menu.Item key="csv" icon={<FileTextOutlined />} onClick={exportToCSV}>
-        Export as CSV
-      </Menu.Item>
-      <Menu.Item key="xlsx" icon={<FileExcelOutlined />} onClick={exportToXLSX}>
-        Export as XLSX
+      <Menu.Item key="csv" icon={<FileTextOutlined />} onClick={handleShowExportModal}>
+        Export Options
       </Menu.Item>
     </Menu>
   );
@@ -315,7 +439,7 @@ function Attendance() {
         </Col>
         <Col span={9}>
           <div className="date-picker" style={{ marginTop: '12px' }}>
-            <label style={{ marginRight: '10px' }}>Filter by Date: </label>
+            <label style={{ marginRight: '10px', color: "black" }}>Filter by Date: </label>
             <DatePicker
               selected={fromDate}
               onChange={handleFromDate}
@@ -328,7 +452,7 @@ function Attendance() {
           <Button 
             type="primary" 
             onClick={handleShowModal}
-            style={{ marginRight: '10px' }}
+            style={{ marginRight: '10px', color: "white", backgroundColor: "#2E5077" }}
           >
             Attendance Report
           </Button>
@@ -376,6 +500,65 @@ function Attendance() {
         width={800}
       >
         <AttendanceChart key={chartKey} />
+      </Modal>
+
+      {/* Export Options Modal */}
+      <Modal
+        title="Export Options"
+        visible={isExportModalVisible}
+        onCancel={handleHideExportModal}
+        footer={[
+          <Button key="cancel" onClick={handleHideExportModal}>
+            Cancel
+          </Button>,
+          <Button key="csv" icon={<FileTextOutlined />} onClick={exportToCSV}>
+            Export CSV
+          </Button>,
+          <Button key="xlsx" type="primary" icon={<FileExcelOutlined />} onClick={exportToXLSX}>
+            Export Excel Timeline
+          </Button>
+        ]}
+        width={600}
+      >
+        <div style={{ marginBottom: '20px' }}>
+          <label style={{ display: 'block', marginBottom: '10px', fontWeight: 'bold' }}>
+            Select Time Range:
+          </label>
+          <Select
+            style={{ width: '100%', marginBottom: '15px' }}
+            value={exportTimeRange}
+            onChange={setExportTimeRange}
+          >
+            <Option value="today">Today</Option>
+            <Option value="last15days">Last 15 Days</Option>
+            <Option value="custom">Custom Range</Option>
+          </Select>
+        </div>
+
+        {exportTimeRange === 'custom' && (
+          <div style={{ marginBottom: '20px' }}>
+            <label style={{ display: 'block', marginBottom: '10px', fontWeight: 'bold' }}>
+              Select Date Range:
+            </label>
+            <RangePicker
+              style={{ width: '100%' }}
+              value={customDateRange}
+              onChange={setCustomDateRange}
+            />
+          </div>
+        )}
+
+        <div style={{ padding: '10px', backgroundColor: '#f5f5f5', borderRadius: '4px' }}>
+          <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>
+            <strong>Export Formats:</strong>
+          </p>
+          <p style={{ margin: '5px 0', fontSize: '12px', color: '#666' }}>
+            • <strong>CSV:</strong> Standard table format with all attendance data
+          </p>
+          <p style={{ margin: '5px 0', fontSize: '12px', color: '#666' }}>
+            • <strong>Excel Timeline:</strong> Calendar-style format showing P/A for each date
+          </p>
+        </div>
       </Modal>
     </div>
   );

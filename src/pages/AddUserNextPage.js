@@ -421,7 +421,7 @@ function AddUserNextPage() {
               </Form.Item>
 
               <Form.Item name="markAsDue" valuePropName="checked">
-                <Checkbox checked={check} onChange={handleCheck}>
+                <Checkbox checked={check} onChange={handleCheck} style={{color:"black",fontSize:"18px"}}>
                   Mark As Due ?
                 </Checkbox>
               </Form.Item>
@@ -469,16 +469,16 @@ function AddUserNextPage() {
               </Form.Item>
             </Form.Item>
             <div className="btns" style={{ width: "20px" }}>
-              <Button className="btn" style={{ backgroundColor: "#897228", marginRight: '10px' }} type="primary">
+              <Button className="btn" style={{ backgroundColor: "#2E5077", marginRight: '10px' }} type="primary">
                 <Link to="/add-user" style={{ color: "white", fontSize: "20px" }}>
                   Previous
                 </Link>
               </Button>
 
-              <Button className="btn" style={{ backgroundColor: "#7B4C38", fontSize: "20px", Width: "20px" }} type="primary" onClick={resetForm} >
+              <Button className="btn" style={{ backgroundColor: "#2E5077",color:"white", fontSize: "20px", Width: "20px" }} type="primary" onClick={resetForm} >
                 Reset
               </Button>
-              <Button className="btn" style={{ backgroundColor: "#452F2A", fontSize: "20px" }} type="primary" onClick={handlePayClick} >
+              <Button className="btn" style={{ backgroundColor: "#2E5077",color:"white", fontSize: "20px" }} type="primary" onClick={handlePayClick} >
                 Pay
               </Button>
             </div>
