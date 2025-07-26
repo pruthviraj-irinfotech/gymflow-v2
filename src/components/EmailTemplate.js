@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Form, Input, Select, Button, Steps, Card, Radio, message } from 'antd';
+import { Form, Input, Select, Button, Steps, Card, Radio, message, Divider } from 'antd';
 import { CheckOutlined, EyeOutlined, EyeInvisibleOutlined } from '@ant-design/icons';
 
 const { TextArea } = Input;
@@ -18,7 +18,11 @@ const EmailTemplate = () => {
     headerType: 'none',
     headerText: '',
     body: '',
-    footer: '',
+    bestRegards: '',
+    senderName: '',
+    senderEmail: '',
+    companyName: '',
+    customFooter: '',
     variables: []
   });
 
@@ -61,6 +65,11 @@ const EmailTemplate = () => {
       }
     }
     return matches;
+  };
+
+  const renderHTMLContent = (htmlContent) => {
+    if (!htmlContent) return 'Your email content will appear here...';
+    return <div dangerouslySetInnerHTML={{ __html: htmlContent }} />;
   };
 
   const steps = [
@@ -174,28 +183,89 @@ const EmailTemplate = () => {
         <div>
           <h2 style={{ marginBottom: '20px' }}>Email Content</h2>
           <Form.Item
-            label="Body"
+            label="Body (HTML Supported)"
             name="body"
             rules={[{ required: true, message: 'Please enter email body' }]}
           >
             <TextArea
-              rows={8}
-              placeholder="Enter your email content here. Use {{variable}} syntax for dynamic content."
+              rows={10}
+              placeholder="Enter your email content here. You can use HTML tags for formatting. Use {{variable}} syntax for dynamic content.&#10;&#10;Example:&#10;<h2>Welcome {{name}}!</h2>&#10;<p>Thank you for joining <strong>{{company}}</strong>.</p>&#10;<ul>&#10;  <li>Feature 1</li>&#10;  <li>Feature 2</li>&#10;</ul>"
               showCount
-              maxLength={1024}
+              maxLength={2048}
               style={{ borderRadius: '8px', border: '1px solid #d9d9d9' }}
             />
           </Form.Item>
           
+          <Divider orientation="left">Footer Information</Divider>
+          
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+            <Form.Item
+              label="Best Regards"
+              name="bestRegards"
+              tooltip="E.g., 'Best regards,' or 'Sincerely,'"
+            >
+              <Input
+                placeholder="Best regards,"
+                maxLength={50}
+                showCount
+                style={{ borderRadius: '8px', border: '1px solid #d9d9d9' }}
+              />
+            </Form.Item>
+
+            <Form.Item
+              label="Sender Name"
+              name="senderName"
+              tooltip="Name of the person sending the email"
+            >
+              <Input
+                placeholder="John Smith"
+                maxLength={100}
+                showCount
+                style={{ borderRadius: '8px', border: '1px solid #d9d9d9' }}
+              />
+            </Form.Item>
+
+            <Form.Item
+              label="Sender Email"
+              name="senderEmail"
+              tooltip="Email address of the sender"
+              rules={[
+                { type: 'email', message: 'Please enter a valid email address' }
+              ]}
+            >
+              <Input
+                placeholder="john@company.com"
+                maxLength={100}
+                showCount
+                style={{ borderRadius: '8px', border: '1px solid #d9d9d9' }}
+              />
+            </Form.Item>
+
+            <Form.Item
+              label="Company Name"
+              name="companyName"
+              tooltip="Name of your company or organization"
+            >
+              <Input
+                placeholder="ABC Marketing Solutions"
+                maxLength={100}
+                showCount
+                style={{ borderRadius: '8px', border: '1px solid #d9d9d9' }}
+              />
+            </Form.Item>
+          </div>
+
           <Form.Item
-            label="Footer Text (Optional)"
-            name="footer"
+            label="Custom Footer"
+            name="customFooter"
+            tooltip="Additional footer text like unsubscribe links or legal notices"
           >
-            <Input
-              placeholder="Enter footer text"
-              maxLength={60}
+            <TextArea
+              rows={3}
+              placeholder="This email was sent to {{email}}. Click here to unsubscribe."
+              maxLength={300}
               showCount
-              style={{ borderRadius: '8px', border: '1px solid #d9d9d9'}}
+              style={{ borderRadius: '8px', border: '1px solid #d9d9d9' }}
             />
           </Form.Item>
 
@@ -206,10 +276,12 @@ const EmailTemplate = () => {
             border: '1px solid #1890ff',
             marginTop: '20px'
           }}>
-            <h4 style={{ color: '#1890ff', margin: '0 0 10px 0' }}>Body Text Guidelines</h4>
+            <h4 style={{ color: '#1890ff', margin: '0 0 10px 0' }}>HTML & Footer Guidelines</h4>
             <ul style={{ margin: 0, paddingLeft: '20px' }}>
-              <li>Use clear, concise language</li>
-              <li>Footer text is optional and limited to 60 characters</li>
+              <li>You can use HTML tags like &lt;h1&gt;, &lt;p&gt;, &lt;strong&gt;, &lt;ul&gt;, &lt;li&gt;, etc.</li>
+              {/* <li>Use {{variable}} syntax for dynamic content like names, emails, etc.</li> */}
+              <li>All footer fields are optional but recommended for professional emails</li>
+              <li>Footer sections will appear in the order: Best Regards → Name → Email → Company → Custom Footer</li>
             </ul>
           </div>
         </div>
@@ -263,19 +335,23 @@ const EmailTemplate = () => {
                 {templateData.body || 'No content specified'}
               </div>
             </div>
-            {templateData.footer && (
-              <div>
-                <strong>Footer:</strong>
-                <div style={{ 
-                  backgroundColor: '#f9f9f9', 
-                  padding: '10px', 
-                  borderRadius: '8px',
-                  marginTop: '5px'
-                }}>
-                  {templateData.footer}
-                </div>
+            <div>
+              <strong>Footer Information:</strong>
+              <div style={{ 
+                backgroundColor: '#f9f9f9', 
+                padding: '10px', 
+                borderRadius: '8px',
+                marginTop: '5px'
+              }}>
+                {templateData.bestRegards && <div>Best Regards: {templateData.bestRegards}</div>}
+                {templateData.senderName && <div>Sender Name: {templateData.senderName}</div>}
+                {templateData.senderEmail && <div>Sender Email: {templateData.senderEmail}</div>}
+                {templateData.companyName && <div>Company Name: {templateData.companyName}</div>}
+                {templateData.customFooter && <div>Custom Footer: {templateData.customFooter}</div>}
+                {!templateData.bestRegards && !templateData.senderName && !templateData.senderEmail && 
+                 !templateData.companyName && !templateData.customFooter && 'No footer information specified'}
               </div>
-            )}
+            </div>
           </Card>
         </div>
       )
@@ -305,143 +381,157 @@ const EmailTemplate = () => {
         Create a new email template for your marketing campaigns. Templates must be approved before use.
       </p>
 
-
-          <Steps current={currentStep} style={{ marginBottom: '30px' }}>
-            {steps.map((step, index) => (
-              <Step 
-                key={index} 
-                title={step.title} 
-                icon={currentStep > index ? <CheckOutlined /> : undefined}
-              />
-            ))}
-          </Steps>
-         <div style={{ display: 'flex', gap: '30px'}}>
-
-          <div style={{ minHeight: '400px', flex: 2 }}>
-            <Form
-              form={form}
-              layout="vertical"
-              onValuesChange={handleFormChange}
-            >
-              {steps[currentStep].content}
-            </Form>
-            <div style={{ 
-                display: 'flex', 
-                justifyContent: 'space-between', 
-                marginTop: '30px',
-                paddingTop: '20px',
-                borderTop: '1px solid #f0f0f0'
-            }}>
-                <Button 
-                onClick={handleBack} 
-                disabled={currentStep === 0}
-                style={{ borderRadius: '8px' }}
-                >
-                Back
-                </Button>
-                
-                {currentStep < steps.length - 1 ? (
-                <Button 
-                    type="primary" 
-                    onClick={handleNext}
-                    style={{ 
-                    backgroundColor: '#52c41a', 
-                    borderColor: '#52c41a',
-                    borderRadius: '8px'
-                    }}
-                >
-                    Next
-                </Button>
-                ) : (
-                <Button 
-                    type="primary" 
-                    onClick={handleSubmit}
-                    style={{ 
-                    backgroundColor: '#52c41a', 
-                    borderColor: '#52c41a',
-                    borderRadius: '8px'
-                    }}
-                >
-                    Submit
-                </Button>
-                )}
-            </div>
+      <Steps current={currentStep} style={{ marginBottom: '30px' }}>
+        {steps.map((step, index) => (
+          <Step 
+            key={index} 
+            title={step.title} 
+            icon={currentStep > index ? <CheckOutlined /> : undefined}
+          />
+        ))}
+      </Steps>
+      
+      <div style={{ display: 'flex', gap: '30px'}}>
+        <div style={{ minHeight: '400px', flex: 2 }}>
+          <Form
+            form={form}
+            layout="vertical"
+            onValuesChange={handleFormChange}
+          >
+            {steps[currentStep].content}
+          </Form>
+          <div style={{ 
+              display: 'flex', 
+              justifyContent: 'space-between', 
+              marginTop: '30px',
+              paddingTop: '20px',
+              borderTop: '1px solid #f0f0f0'
+          }}>
+              <Button 
+              onClick={handleBack} 
+              disabled={currentStep === 0}
+              style={{ borderRadius: '8px' }}
+              >
+              Back
+              </Button>
+              
+              {currentStep < steps.length - 1 ? (
+              <Button 
+                  type="primary" 
+                  onClick={handleNext}
+                  style={{ 
+                  backgroundColor: '#52c41a', 
+                  borderColor: '#52c41a',
+                  borderRadius: '8px'
+                  }}
+              >
+                  Next
+              </Button>
+              ) : (
+              <Button 
+                  type="primary" 
+                  onClick={handleSubmit}
+                  style={{ 
+                  backgroundColor: '#52c41a', 
+                  borderColor: '#52c41a',
+                  borderRadius: '8px'
+                  }}
+              >
+                  Submit
+              </Button>
+              )}
           </div>
-
-          
-
-            {showPreview && (
-            <div style={{ flex: 1, minWidth: '350px' }}>
-                <Card 
-                title="Email Preview" 
-                style={{ 
-                    height: 'fit-content',
-                    backgroundColor: '#4a5568',
-                    color: 'white'
-                }}
-                headStyle={{ 
-                    backgroundColor: '#2d3748', 
-                    color: 'white',
-                    textAlign: 'center'
-                }}
-                >
-                <div style={{ 
-                    backgroundColor: 'white', 
-                    color: 'black', 
-                    padding: '20px',
-                    borderRadius: '8px',
-                    minHeight: '300px'
-                }}>
-                    {templateData.headerType === 'text' && templateData.headerText && (
-                    <div style={{ 
-                        fontWeight: 'bold', 
-                        fontSize: '18px',
-                        marginBottom: '15px',
-                        paddingBottom: '10px',
-                        borderBottom: '1px solid #eee'
-                    }}>
-                        {templateData.headerText}
-                    </div>
-                    )}
-                    
-                    <div style={{ 
-                    whiteSpace: 'pre-wrap',
-                    lineHeight: '1.6',
-                    minHeight: '100px'
-                    }}>
-                    {templateData.body || 'Your email content will appear here...'}
-                    </div>
-                    
-                    {templateData.footer && (
-                    <div style={{ 
-                        marginTop: '15px',
-                        paddingTop: '10px',
-                        borderTop: '1px solid #eee',
-                        fontSize: '12px',
-                        color: '#666'
-                    }}>
-                        {templateData.footer}
-                    </div>
-                    )}
-                    
-                    <div style={{ 
-                    position: 'absolute',
-                    bottom: '10px',
-                    right: '15px',
-                    fontSize: '12px',
-                    color: '#999'
-                    }}>
-                    {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                    </div>
-                </div>
-                </Card>
-            </div>
-            )}
         </div>
 
-        
+        {showPreview && (
+        <div style={{ flex: 1, minWidth: '350px' }}>
+            <Card 
+            title="Email Preview" 
+            style={{ 
+                height: 'fit-content',
+                backgroundColor: '#4a5568',
+                color: 'white'
+            }}
+            headStyle={{ 
+                backgroundColor: '#2d3748', 
+                color: 'white',
+                textAlign: 'center'
+            }}
+            >
+            <div style={{ 
+                backgroundColor: 'white', 
+                color: 'black', 
+                padding: '20px',
+                borderRadius: '8px',
+                minHeight: '300px'
+            }}>
+                {templateData.headerType === 'text' && templateData.headerText && (
+                <div style={{ 
+                    fontWeight: 'bold', 
+                    fontSize: '18px',
+                    marginBottom: '15px',
+                    paddingBottom: '10px',
+                    borderBottom: '1px solid #eee'
+                }}>
+                    {templateData.headerText}
+                </div>
+                )}
+                
+                <div style={{ 
+                lineHeight: '1.6',
+                minHeight: '100px',
+                marginBottom: '20px'
+                }}>
+                {renderHTMLContent(templateData.body)}
+                </div>
+                
+                {/* Footer Section */}
+                <div style={{ 
+                  borderTop: '1px solid #eee',
+                  paddingTop: '15px',
+                  marginTop: '20px',
+                  fontSize: '14px'
+                }}>
+                  {templateData.bestRegards && (
+                    <div style={{ marginBottom: '5px' }}>{templateData.bestRegards}</div>
+                  )}
+                  {templateData.senderName && (
+                    <div style={{ marginBottom: '5px', fontWeight: 'bold' }}>{templateData.senderName}</div>
+                  )}
+                  {templateData.senderEmail && (
+                    <div style={{ marginBottom: '5px', color: '#1890ff' }}>{templateData.senderEmail}</div>
+                  )}
+                  {templateData.companyName && (
+                    <div style={{ marginBottom: '10px', fontWeight: '500' }}>{templateData.companyName}</div>
+                  )}
+                  {templateData.customFooter && (
+                    <div style={{ 
+                      fontSize: '12px', 
+                      color: '#666',
+                      marginTop: '10px',
+                      borderTop: '1px solid #f0f0f0',
+                      paddingTop: '10px'
+                    }}>
+                      {templateData.customFooter}
+                    </div>
+                  )}
+                </div>
+                
+                <div style={{ 
+                position: 'absolute',
+                bottom: '10px',
+                right: '15px',
+                fontSize: '12px',
+                color: '#999'
+                }}>
+                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </div>
+            </div>
+            </Card>
+        </div>
+        )}
       </div>
-
+    </div>
   );
 };
 

@@ -23,6 +23,7 @@ import MyAccount from "./pages/MyAccount";
 import Members from "./pages/Members";
 import MenuSorting1 from "./pages/MenuSorting1";
 import Employees from "./pages/Employees";
+import MasterDataPage from "./pages/MasterData";
 
 function App() {
   const [config, setConfig] = useState({
@@ -126,6 +127,7 @@ function App() {
                                                   items={menuItems}
                                                   updateMenuItemsOrder={updateMenuItemsOrder}/>} />
           <Route path="/my-account" element={<MyAccount />} />
+          <Route path="/master-data" element={<MasterDataPage />} />
           <Route path="/add-user" element={<AddUser />} />
           <Route path="/add-user-next-page" element={<AddUserNextPage />} />
           <Route path="/checkout" element={<CheckOut />} />

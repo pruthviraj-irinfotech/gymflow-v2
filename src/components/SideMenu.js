@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Layout, Menu, Popover, theme } from "antd";
 import "../styles/theme.css";
-import { Link, Outlet } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 const { Content, Sider } = Layout;
 
@@ -27,6 +27,10 @@ const SideMenu = ({ config, items }) => {
     navigate("/my-account");
   };
 
+  const handleMasterDataClick = () => {
+    navigate("/master-data");
+  };
+
   const PopoverContent = () => (
     <div className="popover-content logo-pop-content">
       <div className="popover-item" onClick={handleMyAccountClick}>
@@ -35,6 +39,10 @@ const SideMenu = ({ config, items }) => {
       <hr className="margin" />
       <div className="popover-item" onClick={handleConfigurationClick}>
         Configuration
+      </div>
+      <hr className="margin" />
+      <div className="popover-item" onClick={handleMasterDataClick}>
+        Master Data
       </div>
     </div>
   );
