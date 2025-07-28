@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Card, Table, Button, Modal, Form, Input, Select, Checkbox, Space, message, Popconfirm, Tag } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined, SaveOutlined } from '@ant-design/icons';
+import { Card, Table, Button, Modal, Form, Input, Select, Checkbox, Space, message, Popconfirm, Tag, Tabs } from 'antd';
+import { PlusOutlined, EditOutlined, DeleteOutlined, SaveOutlined, AppstoreOutlined, UserOutlined, CreditCardOutlined } from '@ant-design/icons';
 
 const { Option } = Select;
+const { TabPane } = Tabs;
 
 const MasterDataPage = () => {
   // Template Categories State
@@ -17,17 +18,20 @@ const MasterDataPage = () => {
   const [roles, setRoles] = useState([
     { 
       id: 1, 
-      name: 'Admin', 
+      name: 'Admin',
+      status: 'Active', 
       allowedPages: ['Dashboard', 'Users', 'Templates', 'Reports', 'Settings', 'Master Data'] 
     },
     { 
       id: 2, 
-      name: 'Manager', 
+      name: 'Manager',
+      status: 'Active', 
       allowedPages: ['Dashboard', 'Templates', 'Reports', 'Users'] 
     },
     { 
       id: 3, 
-      name: 'Editor', 
+      name: 'Editor',
+      status: 'Inactive', 
       allowedPages: ['Dashboard', 'Templates'] 
     }
   ]);
@@ -236,6 +240,14 @@ const MasterDataPage = () => {
       ),
     },
     {
+      title: 'Status',
+      dataIndex: 'status',
+      key: 'status',
+      render: (status) => (
+        <Tag color={status === 'Active' ? 'green' : 'red'}>{status}</Tag>
+      ),
+    },
+    {
       title: 'Actions',
       key: 'actions',
       render: (_, record) => (
@@ -317,69 +329,130 @@ const MasterDataPage = () => {
         </p>
       </div>
 
-      {/* Template Categories Section */}
-      <Card
-        title="Template Category Master Data"
-        extra={
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={handleAddTemplateCategory}
+      <Card style={{ backgroundColor: 'white' }}>
+        <Tabs
+          defaultActiveKey="1" 
+          type="card" 
+          size="large"
+          tabBarStyle={{
+            borderRadius: '8px 8px 0 0',
+            marginBottom: '0',
+            display: 'flex',
+            justifyContent: 'space-around',
+            gap: '120px',
+          }}
+        >
+          <TabPane 
+            tab={
+              <span style={{ display: 'flex', gap: '8px'}}>
+                <AppstoreOutlined />
+                Template Categories
+              </span>
+            } 
+            key="1"
           >
-            Add Category
-          </Button>
-        }
-        style={{ marginBottom: '24px' }}
-      >
-        <Table
-          columns={templateCategoryColumns}
-          dataSource={templateCategories}
-          rowKey="id"
-          pagination={{ pageSize: 5 }}
-        />
-      </Card>
+            <div style={{ padding: '20px 0' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                <div>
+                  <h3 style={{ margin: 0, color: '#262626' }}>Template Category Master Data</h3>
+                  <p style={{ color: '#8c8c8c', margin: '4px 0 0 0' }}>
+                    Manage and organize your template categories
+                  </p>
+                </div>
+                <Button
+                  type="primary"
+                  icon={<PlusOutlined />}
+                  onClick={handleAddTemplateCategory}
+                  size="large"
+                >
+                  Add Category
+                </Button>
+              </div>
+              <Table
+                columns={templateCategoryColumns}
+                dataSource={templateCategories}
+                rowKey="id"
+                size="middle"
+                pagination={{ pageSize: 5, showSizeChanger: true, showQuickJumper: true }}
+                bordered
+              />
+            </div>
+          </TabPane>
 
-      {/* Roles Section */}
-      <Card
-        title="Creating Roles"
-        extra={
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={handleAddRole}
+          <TabPane 
+            tab={
+              <span style={{ display: 'flex', gap: '8px'}}>
+                <UserOutlined />
+                User Roles
+              </span>
+            } 
+            key="2"
           >
-            Add Role
-          </Button>
-        }
-        style={{ marginBottom: '24px' }}
-      >
-        <Table
-          columns={roleColumns}
-          dataSource={roles}
-          rowKey="id"
-          pagination={{ pageSize: 5 }}
-        />
-      </Card>
+            <div style={{ padding: '20px 0' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                <div>
+                  <h3 style={{ margin: 0, color: '#262626' }}>User Roles Management</h3>
+                  <p style={{ color: '#8c8c8c', margin: '4px 0 0 0' }}>
+                    Create and manage user roles with page permissions
+                  </p>
+                </div>
+                <Button
+                  type="primary"
+                  icon={<PlusOutlined />}
+                  onClick={handleAddRole}
+                  size="large"
+                >
+                  Add Role
+                </Button>
+              </div>
+              <Table
+                columns={roleColumns}
+                dataSource={roles}
+                rowKey="id"
+                size="middle"
+                pagination={{ pageSize: 5, showSizeChanger: true, showQuickJumper: true }}
+                bordered
+              />
+            </div>
+          </TabPane>
 
-      {/* Payment Categories Section */}
-      <Card
-        title="Payment Category"
-        extra={
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={handleAddPaymentCategory}
+          <TabPane 
+            tab={
+              <span style={{ display: 'flex', gap: '8px'}}>
+                <CreditCardOutlined />
+                Payment Categories
+              </span>
+            } 
+            key="3"
           >
-            Add Category
-          </Button>
-        }
-      >
-        <Table
-          columns={paymentCategoryColumns}
-          dataSource={paymentCategories}
-          rowKey="id"
-          pagination={{ pageSize: 5 }}
-        />
+            <div style={{ padding: '20px 0' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                <div>
+                  <h3 style={{ margin: 0, color: '#262626' }}>Payment Categories</h3>
+                  <p style={{ color: '#8c8c8c', margin: '4px 0 0 0' }}>
+                    Organize and manage different types of payment categories
+                  </p>
+                </div>
+                <Button
+                  type="primary"
+                  icon={<PlusOutlined />}
+                  onClick={handleAddPaymentCategory}
+                  size="large"
+                >
+                  Add Category
+                </Button>
+              </div>
+              <Table
+                columns={paymentCategoryColumns}
+                dataSource={paymentCategories}
+                rowKey="id"
+                size="middle"
+                pagination={{ pageSize: 5, showSizeChanger: true, showQuickJumper: true }}
+                bordered
+              />
+            </div>
+          </TabPane>
+        </Tabs>
       </Card>
 
       {/* Template Category Modal */}
@@ -388,6 +461,7 @@ const MasterDataPage = () => {
         open={templateCategoryModal}
         onCancel={() => setTemplateCategoryModal(false)}
         footer={null}
+        width={500}
       >
         <Form
           form={templateCategoryForm}
@@ -399,21 +473,21 @@ const MasterDataPage = () => {
             name="name"
             rules={[{ required: true, message: 'Please enter category name' }]}
           >
-            <Input placeholder="Enter category name" style={{border:"black 1px solid"}}/>
+            <Input placeholder="Enter category name" style={{border:"1px solid #d9d9d9"}}/>
           </Form.Item>
           <Form.Item
             label="Description"
             name="description"
             rules={[{ required: true, message: 'Please enter description' }]}
           >
-            <Input.TextArea rows={3} placeholder="Enter category description" style={{border:"black 1px solid"}}/>
+            <Input.TextArea rows={3} placeholder="Enter category description" style={{border:"1px solid #d9d9d9"}}/>
           </Form.Item>
           <Form.Item
             label="Status"
             name="status"
             initialValue="Active"
           >
-            <Select style={{border:"black 1px solid",borderRadius:"4px"}}>
+            <Select style={{border:"1px solid #d9d9d9",borderRadius:"4px"}}>
               <Option value="Active">Active</Option>
               <Option value="Inactive">Inactive</Option>
             </Select>
@@ -449,7 +523,7 @@ const MasterDataPage = () => {
             name="name"
             rules={[{ required: true, message: 'Please enter role name' }]}
           >
-            <Input placeholder="Enter role name" style={{border:"black 1px solid"}} />
+            <Input placeholder="Enter role name" style={{border:"1px solid #d9d9d9"}} />
           </Form.Item>
           <Form.Item
             label="Allowed Pages"
@@ -465,6 +539,16 @@ const MasterDataPage = () => {
                 ))}
               </div>
             </Checkbox.Group>
+          </Form.Item>
+          <Form.Item
+            label="Status"
+            name="status"
+            initialValue="Active"
+          >
+            <Select style={{border:"1px solid #d9d9d9",borderRadius:"4px"}}>
+              <Option value="Active">Active</Option>
+              <Option value="Inactive">Inactive</Option>
+            </Select>
           </Form.Item>
           <div style={{ textAlign: 'right' }}>
             <Space>
@@ -485,6 +569,7 @@ const MasterDataPage = () => {
         open={paymentCategoryModal}
         onCancel={() => setPaymentCategoryModal(false)}
         footer={null}
+        width={500}
       >
         <Form
           form={paymentCategoryForm}
@@ -496,21 +581,21 @@ const MasterDataPage = () => {
             name="name"
             rules={[{ required: true, message: 'Please enter category name' }]}
           >
-            <Input placeholder="Enter payment category name" style={{border:"black 1px solid"}}/>
+            <Input placeholder="Enter payment category name" style={{border:"1px solid #d9d9d9"}}/>
           </Form.Item>
           <Form.Item
             label="Description"
             name="description"
             rules={[{ required: true, message: 'Please enter description' }]}
           >
-            <Input.TextArea rows={3} placeholder="Enter category description" style={{border:"black 1px solid"}}/>
+            <Input.TextArea rows={3} placeholder="Enter category description" style={{border:"1px solid #d9d9d9"}}/>
           </Form.Item>
           <Form.Item
             label="Status"
             name="status"
             initialValue="Active"
           >
-            <Select style={{border:"black 1px solid",borderRadius:"8px"}}>
+            <Select style={{border:"1px solid #d9d9d9",borderRadius:"8px"}}>
               <Option value="Active">Active</Option>
               <Option value="Inactive">Inactive</Option>
             </Select>

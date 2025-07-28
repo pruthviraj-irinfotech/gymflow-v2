@@ -786,7 +786,7 @@ body {
 .ant-input-outlined,
 .ant-picker-outlined {
   background: white!important;
-  border-color: white;
+  /* border-color: white; */
   color: black;
   /* margin-right: 500px; */
 }
@@ -1127,7 +1127,7 @@ body {
 /* menu css starts*/
 .menu-sorting {
   width: 250px;
-  background-color: #5b2e17;
+  background-color: #F6F4F0;
   padding: 10px;
   border-radius: 10px;
 }
@@ -1140,8 +1140,8 @@ body {
 .menu-item {
   display: flex;
   align-items: center;
-  background-color: #8b4f2e;
-  padding: 15px;
+  background-color: #2E5077;
+  padding: 10px;
   margin-bottom: 10px;
   border-radius: 5px;
   color: white;
@@ -1159,7 +1159,7 @@ body {
 }
 
 .menu-item:hover {
-  background-color: #a0653e;
+  background-color: #4DA1A9;
 }
 
 /* menu css ends*/
@@ -1476,4 +1476,12 @@ body {
 }
 .ant-modal-close{
   margin: 15px;
+}
+.ant-tabs-nav-wrap{
+  display: flex;
+  justify-content: space-around;
+}
+.ant-tabs-nav{
+  display: flex;
+  justify-content: space-around;
 }

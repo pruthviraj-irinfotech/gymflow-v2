@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { message, Col, Row, Switch, Form } from "antd";
-import { UserOutlined } from "@ant-design/icons";
+import { message, Col, Row, Switch, Form, Card, Tabs } from "antd";
+import { UserOutlined, SettingOutlined, MailOutlined, MenuOutlined, MobileOutlined } from "@ant-design/icons";
 import "../styles/theme.css";
-import MenuSorting from "./MenuSorting1";
+import MenuSorting from "./MenuSorting";
 import EmailTemplate from "../components/EmailTemplate";
+import SMSConfiguration from "../components/SentOTP";
+import EmailConfiguration from "../components/EmailConfiguration";
+
+const { TabPane } = Tabs;
 
 const initialData = [
   {
@@ -27,7 +31,7 @@ const initialData = [
 ];
 
 const Configuration = ({
-  config,
+  config = {},
   setConfig,
   menuItems,
   updateMenuItemsOrder,
@@ -39,7 +43,6 @@ const Configuration = ({
   const handleToggle = (name, checked) => {
     setConfig((prevConfig) => {
       const newConfig = { ...prevConfig, [name]: checked };
-      // Handle the toggling logic for different switches here
       return newConfig;
     });
   };
@@ -64,7 +67,7 @@ const Configuration = ({
 
   const renderSwitch = (name, disabled = false) => (
     <Switch
-      checked={config[name]}
+      checked={config[name] || false}
       onChange={(checked) => handleToggle(name, checked)}
       disabled={disabled}
       checkedChildren=""
@@ -79,77 +82,238 @@ const Configuration = ({
   );
 
   return (
-    <div className="configuration-container">
-      <Row gutter={1} className="configuration-row">
-        <Col className="gutter-row" span={0}></Col>
-        <Col className="gutter-row" span={24}>
-          <div
-            className="config-block"
-            style={{
-              backgroundColor: "white",
-              padding: "20px",
-              color: "black",
-              borderRadius:"48px"
-            }}
+    <div style={{ padding: '24px', backgroundColor: '#F6F4F0', minHeight: '100vh' }}>
+      <div style={{ marginBottom: '24px' }}>
+        <h1 style={{ margin: 0, color: 'black' }}>System Configuration</h1>
+        <p style={{ color: '#666', marginTop: '8px' }}>
+          Manage system settings, email templates, and menu configurations
+        </p>
+      </div>
+
+      <Card style={{ backgroundColor: 'white' }}>
+        <Tabs 
+          defaultActiveKey="1" 
+          type="card" 
+          size="large"
+          tabBarStyle={{ 
+            backgroundColor: '#f8f9fa',
+            borderRadius: '8px 8px 0 0',
+            marginBottom: '0'
+          }}
+        >
+          <TabPane 
+            tab={
+              <span style={{ display: 'flex', gap: '8px'}}>
+                <SettingOutlined />
+                System Settings
+              </span>
+            } 
+            key="1"
           >
-            <h1>System Configuration</h1>
-            <Form layout="horizontal" style={{display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "20px"}}>
-              {/* Render all the Form.Item blocks here */}
-              <Form.Item label="Dashboard">
-                {renderSwitch("dashboard")}
-              </Form.Item>
-              <Form.Item label="Adduser">
-                {renderSwitch("addUser")}
-              </Form.Item>
-              <Form.Item label="Members">
-                {renderSwitch("members")}
-              </Form.Item>
-              <Form.Item label="Membership">
-                {renderSwitch("membership")}
-              </Form.Item>
-              <Form.Item label="Employees">
-                {renderSwitch("employees")}
-              </Form.Item>
-              <Form.Item label="Payments">
-                {renderSwitch("payments")}
-              </Form.Item>
-              <Form.Item label="Payment Report">
-                {renderSwitch("paymentReport1")}
-              </Form.Item>
-              <Form.Item label="Attendance">
-                {renderSwitch("attendance")}
-              </Form.Item>
-              {/* More Form Items */}
-            </Form>
-          </div>
-        </Col>
-        <Col className="gutter-row" span={24}>
-          <div
-            className="config-block"
-            style={{
-              backgroundColor: "white",
-              padding: "20px",
-              color: "black",
-              borderRadius:"48px"
-            }}
-          >
-            <h1>Email Template</h1>
-            <EmailTemplate/>
-          </div>
-        </Col>
-        {/* <Col className="gutter-row" span={6}>
-          <div className="menu-sorting-container">
-            <h1>Menu Sorting: </h1>
-            <div className="menu-sorting-block">
-              Ensure menuItems is never undefined
-              <MenuSorting
-                menuItems={menuItems || []}
-                updateMenuItemsOrder={updateMenuItemsOrder}
-              />
+            <div style={{ padding: '20px 0' }}>
+              <div style={{ marginBottom: '20px' }}>
+                <h3 style={{ margin: 0, color: '#262626' }}>System Configuration</h3>
+                <p style={{ color: '#8c8c8c', margin: '4px 0 0 0' }}>
+                  Enable or disable system features and modules
+                </p>
+              </div>
+              
+              <div style={{ 
+                backgroundColor: '#fafafa', 
+                padding: '24px', 
+                borderRadius: '8px',
+                border: '1px solid #f0f0f0'
+              }}>
+                <div style={{
+                  display: "grid", 
+                  gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", 
+                  gap: "16px"
+                }}>
+                  <div 
+                    style={{ 
+                      marginBottom: '12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 12px',
+                      backgroundColor: 'white',
+                      borderRadius: '6px',
+                      border: '1px solid #e8e8e8'
+                    }}
+                  >
+                    <span style={{ fontWeight: '500', color: '#262626' }}>Dashboard</span>
+                    {renderSwitch("dashboard")}
+                  </div>
+                  
+                  <div 
+                    style={{ 
+                      marginBottom: '12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 12px',
+                      backgroundColor: 'white',
+                      borderRadius: '6px',
+                      border: '1px solid #e8e8e8'
+                    }}
+                  >
+                    <span style={{ fontWeight: '500', color: '#262626' }}>Add User</span>
+                    {renderSwitch("addUser")}
+                  </div>
+                  
+                  <div 
+                    style={{ 
+                      marginBottom: '12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 12px',
+                      backgroundColor: 'white',
+                      borderRadius: '6px',
+                      border: '1px solid #e8e8e8'
+                    }}
+                  >
+                    <span style={{ fontWeight: '500', color: '#262626' }}>Members</span>
+                    {renderSwitch("members")}
+                  </div>
+                  
+                  <div 
+                    style={{ 
+                      marginBottom: '12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 12px',
+                      backgroundColor: 'white',
+                      borderRadius: '6px',
+                      border: '1px solid #e8e8e8'
+                    }}
+                  >
+                    <span style={{ fontWeight: '500', color: '#262626' }}>Membership</span>
+                    {renderSwitch("membership")}
+                  </div>
+                  
+                  <div 
+                    style={{ 
+                      marginBottom: '12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 12px',
+                      backgroundColor: 'white',
+                      borderRadius: '6px',
+                      border: '1px solid #e8e8e8'
+                    }}
+                  >
+                    <span style={{ fontWeight: '500', color: '#262626' }}>Employees</span>
+                    {renderSwitch("employees")}
+                  </div>
+                  
+                  <div 
+                    style={{ 
+                      marginBottom: '12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 12px',
+                      backgroundColor: 'white',
+                      borderRadius: '6px',
+                      border: '1px solid #e8e8e8'
+                    }}
+                  >
+                    <span style={{ fontWeight: '500', color: '#262626' }}>Payments</span>
+                    {renderSwitch("payments")}
+                  </div>
+                  
+                  <div 
+                    style={{ 
+                      marginBottom: '12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 12px',
+                      backgroundColor: 'white',
+                      borderRadius: '6px',
+                      border: '1px solid #e8e8e8'
+                    }}
+                  >
+                    <span style={{ fontWeight: '500', color: '#262626' }}>Payment Report</span>
+                    {renderSwitch("paymentReport1")}
+                  </div>
+                  
+                  <div 
+                    style={{ 
+                      marginBottom: '12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 12px',
+                      backgroundColor: 'white',
+                      borderRadius: '6px',
+                      border: '1px solid #e8e8e8'
+                    }}
+                  >
+                    <span style={{ fontWeight: '500', color: '#262626' }}>Attendance</span>
+                    {renderSwitch("attendance")}
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </Col> */}
-      </Row>
+          </TabPane>
+
+          <TabPane 
+            tab={
+              <span style={{ display: 'flex', gap: '8px'}}>
+                <MailOutlined />
+                Email Templates
+              </span>
+            } 
+            key="2"
+          >
+            <EmailTemplate />
+          </TabPane>
+
+          <TabPane 
+            tab={
+              <span style={{ display: 'flex', gap: '8px'}}>
+                <MobileOutlined />
+                SMS Configuration
+              </span>
+            } 
+            key="4"
+          >
+            <SMSConfiguration />
+          </TabPane>
+
+          <TabPane 
+            tab={
+              <span style={{ display: 'flex', gap: '8px'}}>
+                <MailOutlined />
+                Email Configuration
+              </span>
+            } 
+            key="5"
+          >
+            <EmailConfiguration />
+          </TabPane>
+
+          <TabPane 
+            tab={
+              <span style={{ display: 'flex', gap: '8px'}}>
+                <MenuOutlined />
+                Menu Sorting
+              </span>
+            } 
+            key="3"
+          >
+            <MenuSorting 
+              menuItems={menuItems || []} 
+              updateMenuItemsOrder={updateMenuItemsOrder}
+            />
+          </TabPane>
+
+        </Tabs>
+      </Card>
     </div>
   );
 };
