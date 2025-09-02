@@ -54,9 +54,6 @@ const SideMenu = ({ config, items }) => {
   return (
     <Layout
       className="main-layout"
-      style={{
-        // minHeight: "100vh",
-      }}
     >
       <Sider
         collapsible

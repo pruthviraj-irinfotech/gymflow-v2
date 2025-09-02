@@ -1450,8 +1450,8 @@ body {
 }
 
 .google-login {
-  display: flex;
-  gap: 50px;
+  /* display: flex;
+  gap: 50px; */
   color: black;
 }
 

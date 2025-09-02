@@ -24,6 +24,7 @@ import Members from "./pages/Members";
 import MenuSorting1 from "./pages/MenuSorting1";
 import Employees from "./pages/Employees";
 import MasterDataPage from "./pages/MasterData";
+import AttendanceReport from "./pages/AttendanceReport";
 
 function App() {
   const [config, setConfig] = useState({
@@ -142,6 +143,7 @@ function App() {
           <Route path="/add-category" element={<AddCategory />} />
           <Route path="/menu-sorting" element={<MenuSorting1 />} />
           <Route path="/employees" element={<Employees/>} />
+          <Route path="/attendance-report" element={<AttendanceReport/>}/>
         </Route>
       </Routes>
       <ToastContainer />

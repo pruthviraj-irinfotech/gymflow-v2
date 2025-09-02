@@ -172,7 +172,7 @@ function LoginPage() {
             <Form
               className="login-form"
               name="basic"
-              labelCol={{ span: 10 }}
+              labelCol={{ span: 9 }}
               wrapperCol={{ span: 6 }}
               initialValues={{ remember: true }}
               onFinish={onFinish}
@@ -191,7 +191,7 @@ function LoginPage() {
                     },
                   ]}
                 >
-                  <Input style={{ width: "100%" }}/>
+                  <Input style={{ width: "120%" }}/>
                 </Form.Item>
                 <Form.Item
                   label="Password"
@@ -203,7 +203,7 @@ function LoginPage() {
                     },
                   ]}
                 >
-                  <Input.Password style={{ width: "100%" }}/>
+                  <Input.Password style={{ width: "120%" }}/>
                 </Form.Item>
                 </>
               )}
@@ -211,16 +211,16 @@ function LoginPage() {
               {loginMethod === "otp" && (
                 <>
                   <Form.Item
-                    label="Enter Mobile Number"
+                    label="Enter Email"
                     name="username"
                     rules={[
                       {
                         required: true,
-                        message: "Please input your Mobile Number!",
+                        message: "Please input your Email!",
                       },
                     ]}
                   >
-                    <Input style={{ width: "100%" }}/>
+                    <Input style={{ width: "120%" }}/>
                   </Form.Item>
                   <Form.Item>
                     <Button
@@ -240,7 +240,7 @@ function LoginPage() {
                     <Input
                       value={otpInput}
                       onChange={(e) => setOtpInput(e.target.value)}
-                      style={{ width: "100%" }}
+                      style={{ width: "120%" }}
                     />
                   </Form.Item>
                 </>
@@ -266,9 +266,10 @@ function LoginPage() {
                       className="login-submit"
                       style={{
                         alignItems: "center",
-                        padding: "20px",
-                        marginLeft: "155px",
+                        padding: "15px",
+                        fontSize: "16px",
                         borderColor: "transparent",
+                        width: "50%",
                       }}
                     >
                       LOGIN
@@ -277,7 +278,7 @@ function LoginPage() {
                 </div>
                 <div className="google-block">
                   <GoogleOAuthProvider clientId={CLIENT_ID}>
-                    <Form.Item wrapperCol={{ offset: 1, span: 16 }}>
+                    <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
                       <GoogleLogin
                         onSuccess={onGoogleLoginSuccess}
                         onError={onGoogleLoginError}

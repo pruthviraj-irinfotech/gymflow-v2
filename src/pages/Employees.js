@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { Table, Button, Modal, Form, Input, Select, DatePicker, Upload, Avatar, Space, Row, Col, message,} from "antd";
+import { Table, Button, Modal, Form, Input, Select, DatePicker, Upload, Avatar, Space, Row, Col, message, Checkbox, Card, Divider, Tag} from "antd";
 import dayjs from "dayjs";
-import { PlusOutlined, UserOutlined, SearchOutlined, UploadOutlined,} from "@ant-design/icons";
+import { PlusOutlined, UserOutlined, UploadOutlined, KeyOutlined, SafetyOutlined, UserSwitchOutlined} from "@ant-design/icons";
 import "../styles/theme.css";
 import "../styles/AddUser.css";
 
@@ -19,11 +19,126 @@ const formItemLayout = {
   },
 };
 
+// Available system roles
+const SYSTEM_ROLES = [
+  {
+    value: "super_admin",
+    label: "Super Admin",
+    color: "#ff4d4f",
+    description: "Full system access with all administrative privileges"
+  },
+  {
+    value: "admin",
+    label: "Admin", 
+    color: "#fa541c",
+    description: "Administrative access to most system functions"
+  },
+  {
+    value: "manager",
+    label: "Manager",
+    color: "#2E5077",
+    description: "Management level access to operational functions"
+  },
+  {
+    value: "personal_trainer",
+    label: "Personal Trainer",
+    color: "#52c41a",
+    description: "Access to member management and training functions"
+  },
+  {
+    value: "receptionist",
+    label: "Receptionist",
+    color: "#1890ff",
+    description: "Front desk operations and member registration"
+  },
+  {
+    value: "security",
+    label: "Security",
+    color: "#722ed1",
+    description: "Security monitoring and access control"
+  },
+  {
+    value: "cleaner",
+    label: "Cleaner",
+    color: "#13c2c2",
+    description: "Facility maintenance and cleaning access"
+  },
+  {
+    value: "member",
+    label: "Member",
+    color: "#eb2f96",
+    description: "Basic member access to gym facilities"
+  }
+];
+
+// Available permissions grouped by modules
+const PERMISSION_MODULES = {
+  "User Management": [
+    "view_users",
+    "add_users", 
+    "edit_users",
+    "delete_users"
+  ],
+  "Employee Management": [
+    "view_employees",
+    "add_employees",
+    "edit_employees", 
+    "delete_employees"
+  ],
+  "Member Management": [
+    "view_members",
+    "add_members",
+    "edit_members",
+    "delete_members"
+  ],
+  "Financial Management": [
+    "view_payments",
+    "process_payments",
+    "view_reports",
+    "generate_reports"
+  ],
+  "System Administration": [
+    "manage_settings",
+    "backup_data",
+    "system_logs",
+    "user_permissions"
+  ]
+};
+
+// Permission labels for display
+const PERMISSION_LABELS = {
+  "view_users": "View Users",
+  "add_users": "Add Users",
+  "edit_users": "Edit Users", 
+  "delete_users": "Delete Users",
+  "view_employees": "View Employees",
+  "add_employees": "Add Employees",
+  "edit_employees": "Edit Employees",
+  "delete_employees": "Delete Employees",
+  "view_members": "View Members",
+  "add_members": "Add Members",
+  "edit_members": "Edit Members",
+  "delete_members": "Delete Members",
+  "view_payments": "View Payments",
+  "process_payments": "Process Payments",
+  "view_reports": "View Reports",
+  "generate_reports": "Generate Reports",
+  "manage_settings": "Manage Settings",
+  "backup_data": "Backup Data",
+  "system_logs": "System Logs",
+  "user_permissions": "User Permissions"
+};
+
 function Employees() {
   const [form] = Form.useForm();
+  const [permissionForm] = Form.useForm();
+  const [roleForm] = Form.useForm();
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isPermissionModalVisible, setIsPermissionModalVisible] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const [editingEmployee, setEditingEmployee] = useState(null);
+  const [selectedEmployee, setSelectedEmployee] = useState(null);
+  const [selectedEmployeeForRole, setSelectedEmployeeForRole] = useState(null);
   const [employees, setEmployees] = useState([
     {
       key: "1",
@@ -35,6 +150,8 @@ function Employees() {
       dateOfJoining: "2023-01-15",
       photo: "https://plus.unsplash.com/premium_photo-1682096252599-e8536cd97d2b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cG9ydHJhaXR8ZW58MHx8MHx8fDA%3D",
       address: "123 Tech Street, Bangalore, Karnataka, India",
+      permissions: ["view_users", "add_users", "view_employees", "edit_employees", "view_members", "view_payments", "view_reports"],
+      systemRoles: ["admin", "manager"]
     },
     {
       key: "2",
@@ -46,6 +163,8 @@ function Employees() {
       dateOfJoining: "2022-11-20",
       photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cG9ydHJhaXR8ZW58MHx8MHx8fDA%3D",
       address: "456 Business Avenue, Mumbai, Maharashtra, India",
+      permissions: ["view_members", "add_members", "edit_members"],
+      systemRoles: ["personal_trainer"]
     },
     {
       key: "3",
@@ -57,6 +176,8 @@ function Employees() {
       dateOfJoining: "2023-03-10",
       photo: "https://plus.unsplash.com/premium_photo-1722859288966-b00ef70df64b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDF8fHBvcnRyYWl0fGVufDB8fDB8fHww",
       address: "789 Design Plaza, Chennai, Tamil Nadu, India",
+      permissions: ["view_members", "system_logs"],
+      systemRoles: ["security"]
     },
   ]);
 
@@ -98,12 +219,42 @@ function Employees() {
       title: "Phone",
       dataIndex: "phone",
       key: "phone",
+      width: 110,
+
     },
     {
       title: "Date of Joining",
       dataIndex: "dateOfJoining",
       key: "dateOfJoining",
       sorter: (a, b) => new Date(a.dateOfJoining) - new Date(b.dateOfJoining),
+    },
+    {
+      title: "System Roles",
+      dataIndex: "systemRoles",
+      key: "systemRoles",
+      render: (systemRoles) => (
+        <div>
+          {systemRoles && systemRoles.length > 0 ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+              {systemRoles.slice(0, 2).map(roleKey => {
+                const role = SYSTEM_ROLES.find(r => r.value === roleKey);
+                return (
+                  <Tag key={roleKey} color={role?.color || 'default'} style={{ margin: 0, fontSize: '11px' }}>
+                    {role?.label || roleKey}
+                  </Tag>
+                );
+              })}
+              {systemRoles.length > 2 && (
+                <Tag color="default" style={{ margin: 0, fontSize: '11px' }}>
+                  +{systemRoles.length - 2}
+                </Tag>
+              )}
+            </div>
+          ) : (
+            <Tag color="default">No roles</Tag>
+          )}
+        </div>
+      ),
     },
     {
       title: "Address",
@@ -147,6 +298,12 @@ function Employees() {
     setEditingEmployee(null);
     form.resetFields();
     setFileList([]);
+  };
+
+  const handlePermissionCancel = () => {
+    setIsPermissionModalVisible(false);
+    setSelectedEmployee(null);
+    permissionForm.resetFields();
   };
 
   const handleEdit = (record) => {
@@ -204,6 +361,8 @@ function Employees() {
           : "",
         photo: fileList.length > 0 ? URL.createObjectURL(fileList[0].originFileObj) : null,
         address: values.address,
+        permissions: [], // Initialize with empty permissions
+        systemRoles: [] // Initialize with empty system roles
       };
 
       setEmployees([...employees, newEmployee]);
@@ -211,6 +370,77 @@ function Employees() {
     }
     
     handleCancel();
+  };
+
+  const onPermissionFinish = (values) => {
+    const updatedEmployee = {
+      ...selectedEmployee,
+      permissions: values.permissions || []
+    };
+
+    setEmployees(employees.map(emp => 
+      emp.key === selectedEmployee.key ? updatedEmployee : emp
+    ));
+    
+    message.success("Permissions updated successfully!");
+    handlePermissionCancel();
+  };
+
+  const onRoleAssignSubmit = (values) => {
+    if (!selectedEmployeeForRole) return;
+
+    const updatedEmployee = {
+      ...selectedEmployeeForRole,
+      systemRoles: values.systemRoles || []
+    };
+
+    setEmployees(employees.map(emp => 
+      emp.key === selectedEmployeeForRole.key ? updatedEmployee : emp
+    ));
+    
+    message.success(`System roles updated for ${selectedEmployeeForRole.firstName} ${selectedEmployeeForRole.lastName}!`);
+    setSelectedEmployeeForRole(null);
+    roleForm.resetFields();
+  };
+
+  const handleEmployeeRoleChange = (employeeKey) => {
+    const employee = employees.find(emp => emp.key === employeeKey);
+    if (employee) {
+      setSelectedEmployeeForRole(employee);
+      roleForm.setFieldsValue({
+        systemRoles: employee.systemRoles || []
+      });
+    }
+  };
+
+  const handleModuleCheckboxChange = (module, checked) => {
+    const currentPermissions = permissionForm.getFieldValue('permissions') || [];
+    const modulePermissions = PERMISSION_MODULES[module];
+    
+    let newPermissions;
+    if (checked) {
+      // Add all module permissions
+      newPermissions = [...new Set([...currentPermissions, ...modulePermissions])];
+    } else {
+      // Remove all module permissions
+      newPermissions = currentPermissions.filter(p => !modulePermissions.includes(p));
+    }
+    
+    permissionForm.setFieldsValue({ permissions: newPermissions });
+  };
+
+  const isModuleChecked = (module) => {
+    const currentPermissions = permissionForm.getFieldValue('permissions') || [];
+    const modulePermissions = PERMISSION_MODULES[module];
+    return modulePermissions.every(p => currentPermissions.includes(p));
+  };
+
+  const isModulePartiallyChecked = (module) => {
+    const currentPermissions = permissionForm.getFieldValue('permissions') || [];
+    const modulePermissions = PERMISSION_MODULES[module];
+    const hasAny = modulePermissions.some(p => currentPermissions.includes(p));
+    const hasAll = modulePermissions.every(p => currentPermissions.includes(p));
+    return hasAny && !hasAll;
   };
 
   const prefixSelector = (
@@ -282,12 +512,193 @@ function Employees() {
               size="middle"
               bordered
             />
+
+            {/* Assign Roles Section */}
+            <div style={{ marginTop: '40px' }}>
+              <Divider />
+              <h2 className="heading" style={{ margin: '0 0 20px 0', fontSize: "24px" }}>
+                <UserSwitchOutlined style={{ marginRight: '8px', color: '#2E5077' }} />
+                Assign Roles
+              </h2>
+              
+              <Card 
+                style={{ 
+                  background: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)',
+                  border: '1px solid #e8e8e8',
+                  borderRadius: '8px'
+                }}
+              >
+                <Row gutter={24}>
+                  <Col span={12}>
+                    <Form
+                      form={roleForm}
+                      layout="vertical"
+                      onFinish={onRoleAssignSubmit}
+                    >
+                      <Form.Item
+                        label={<span style={{ fontSize: '16px', fontWeight: '600', color: '#2E5077' }}>Select Employee</span>}
+                        name="employeeKey"
+                        rules={[{ required: true, message: 'Please select an employee!' }]}
+                      >
+                        <Select
+                          placeholder="Choose an employee to assign roles"
+                          style={{ height: '45px' }}
+                          onChange={handleEmployeeRoleChange}
+                          showSearch
+                          optionFilterProp="children"
+                        >
+                          {employees.map(emp => (
+                            <Option key={emp.key} value={emp.key}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                <Avatar 
+                                  size={24} 
+                                  src={emp.photo} 
+                                  icon={<UserOutlined />}
+                                  style={{ backgroundColor: "#2E5077" }}
+                                />
+                                <span>{emp.firstName} {emp.lastName} - {emp.role}</span>
+                              </div>
+                            </Option>
+                          ))}
+                        </Select>
+                      </Form.Item>
+
+                      <Form.Item
+                        label={<span style={{ fontSize: '16px', fontWeight: '600', color: '#2E5077' }}>System Roles</span>}
+                        name="systemRoles"
+                      >
+                        <Select
+                          mode="multiple"
+                          placeholder="Select system roles"
+                          style={{ minHeight: '45px' }}
+                          maxTagCount="responsive"
+                        >
+                          {SYSTEM_ROLES.map(role => (
+                            <Option key={role.value} value={role.value}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                <div 
+                                  style={{ 
+                                    width: '12px', 
+                                    height: '12px', 
+                                    backgroundColor: role.color, 
+                                    borderRadius: '2px' 
+                                  }}
+                                />
+                                <span>{role.label}</span>
+                              </div>
+                            </Option>
+                          ))}
+                        </Select>
+                      </Form.Item>
+
+                      <Form.Item>
+                        <Button
+                          type="primary"
+                          htmlType="submit"
+                          icon={<UserSwitchOutlined />}
+                          style={{
+                            backgroundColor: "#2E5077",
+                            borderColor: "#2E5077",
+                            height: '40px',
+                            fontSize: '14px'
+                          }}
+                          disabled={!selectedEmployeeForRole}
+                        >
+                          Assign Roles
+                        </Button>
+                      </Form.Item>
+                    </Form>
+                  </Col>
+
+                  <Col span={12}>
+                    {selectedEmployeeForRole ? (
+                      <div>
+                        <div style={{ marginBottom: '20px' }}>
+                          <h4 style={{ color: '#2E5077', marginBottom: '15px', fontSize: '16px', fontWeight: '600' }}>
+                            Selected Employee
+                          </h4>
+                          <div style={{ 
+                            padding: '15px', 
+                            background: 'white', 
+                            borderRadius: '8px', 
+                            border: '1px solid #d9d9d9',
+                            display: 'flex', 
+                            alignItems: 'center', 
+                            gap: '12px' 
+                          }}>
+                            <Avatar 
+                              size={50} 
+                              src={selectedEmployeeForRole.photo} 
+                              icon={<UserOutlined />}
+                              style={{ backgroundColor: "#2E5077" }}
+                            />
+                            <div>
+                              <h4 style={{ margin: 0, color: '#2E5077' }}>
+                                {selectedEmployeeForRole.firstName} {selectedEmployeeForRole.lastName}
+                              </h4>
+                              <p style={{ margin: 0, color: '#666', fontSize: '14px' }}>
+                                {selectedEmployeeForRole.role} • {selectedEmployeeForRole.email}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h4 style={{ color: '#2E5077', marginBottom: '15px', fontSize: '16px', fontWeight: '600' }}>
+                            Current System Roles
+                          </h4>
+                          <div style={{ 
+                            padding: '15px', 
+                            background: 'white', 
+                            borderRadius: '8px', 
+                            border: '1px solid #d9d9d9',
+                            minHeight: '60px'
+                          }}>
+                            {selectedEmployeeForRole.systemRoles && selectedEmployeeForRole.systemRoles.length > 0 ? (
+                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                                {selectedEmployeeForRole.systemRoles.map(roleKey => {
+                                  const role = SYSTEM_ROLES.find(r => r.value === roleKey);
+                                  return (
+                                    <Tag key={roleKey} color={role?.color || 'default'} style={{ padding: '4px 8px', fontSize: '13px' }}>
+                                      {role?.label || roleKey}
+                                    </Tag>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <div style={{ color: '#999', fontStyle: 'italic' }}>
+                                No system roles assigned
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div style={{ 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        justifyContent: 'center', 
+                        height: '200px',
+                        background: 'white',
+                        borderRadius: '8px',
+                        border: '2px dashed #d9d9d9'
+                      }}>
+                        <div style={{ textAlign: 'center', color: '#999' }}>
+                          <UserSwitchOutlined style={{ fontSize: '48px', marginBottom: '16px' }} />
+                          <p style={{ margin: 0, fontSize: '16px' }}>Select an employee to assign roles</p>
+                        </div>
+                      </div>
+                    )}
+                  </Col>
+                </Row>
+              </Card>
+            </div>
           </div>
         </Col>
       </Row>
 
+      {/* Employee Add/Edit Modal */}
       <Modal
-        // title={isEditMode ? "Edit Employee" : "Add New Employee"}
         open={isModalVisible}
         onCancel={handleCancel}
         footer={null}
@@ -471,6 +882,107 @@ function Employees() {
             </Space>
           </Form.Item>
         </Form>
+      </Modal>
+
+      {/* Permission Assignment Modal */}
+      <Modal
+        title={
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <SafetyOutlined style={{ color: '#2E5077' }} />
+            <span>Assign Permissions</span>
+          </div>
+        }
+        open={isPermissionModalVisible}
+        onCancel={handlePermissionCancel}
+        footer={null}
+        width={800}
+        destroyOnClose
+      >
+        {selectedEmployee && (
+          <div>
+            <div style={{ marginBottom: '20px', padding: '15px', background: '#f5f5f5', borderRadius: '6px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <Avatar 
+                  size={40} 
+                  src={selectedEmployee.photo} 
+                  icon={<UserOutlined />}
+                  style={{ backgroundColor: "#2E5077" }}
+                />
+                <div>
+                  <h4 style={{ margin: 0, color: '#2E5077' }}>
+                    {selectedEmployee.firstName} {selectedEmployee.lastName}
+                  </h4>
+                  <p style={{ margin: 0, color: '#666' }}>
+                    {selectedEmployee.role} • {selectedEmployee.email}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <Form
+              form={permissionForm}
+              layout="vertical"
+              onFinish={onPermissionFinish}
+            >
+              <Form.Item
+                name="permissions"
+                label={<span style={{ fontSize: '16px', fontWeight: '600' }}>System Permissions</span>}
+              >
+                <div style={{ maxHeight: '400px', overflowY: 'auto', border: '1px solid #d9d9d9', borderRadius: '6px', padding: '16px' }}>
+                  {Object.entries(PERMISSION_MODULES).map(([module, permissions]) => (
+                    <Card 
+                      key={module}
+                      size="small" 
+                      style={{ marginBottom: '12px', border: '1px solid #e8e8e8' }}
+                      title={
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <Checkbox
+                            checked={isModuleChecked(module)}
+                            indeterminate={isModulePartiallyChecked(module)}
+                            onChange={(e) => handleModuleCheckboxChange(module, e.target.checked)}
+                          />
+                          <span style={{ color: '#2E5077', fontWeight: '600' }}>{module}</span>
+                        </div>
+                      }
+                    >
+                      <Checkbox.Group style={{ width: '100%' }}>
+                        <Row gutter={[16, 8]}>
+                          {permissions.map(permission => (
+                            <Col span={12} key={permission}>
+                              <Checkbox 
+                                value={permission}
+                                style={{ fontSize: '14px' }}
+                              >
+                                {PERMISSION_LABELS[permission]}
+                              </Checkbox>
+                            </Col>
+                          ))}
+                        </Row>
+                      </Checkbox.Group>
+                    </Card>
+                  ))}
+                </div>
+              </Form.Item>
+
+              <Form.Item style={{ textAlign: "right", marginTop: '20px', marginBottom: 0 }}>
+                <Space>
+                  <Button onClick={handlePermissionCancel}>Cancel</Button>
+                  <Button
+                    type="primary"
+                    htmlType="submit"
+                    icon={<SafetyOutlined />}
+                    style={{
+                      backgroundColor: "#2E5077",
+                      borderColor: "#2E5077",
+                    }}
+                  >
+                    Update Permissions
+                  </Button>
+                </Space>
+              </Form.Item>
+            </Form>
+          </div>
+        )}
       </Modal>
     </div>
   );
