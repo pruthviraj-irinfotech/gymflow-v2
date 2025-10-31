@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Table, Button, Modal, Form, Input, Select, DatePicker, Upload, Avatar, Space, Row, Col, message, Checkbox, Card, Divider, Tag} from "antd";
 import dayjs from "dayjs";
-import { PlusOutlined, UserOutlined, UploadOutlined, KeyOutlined, SafetyOutlined, UserSwitchOutlined} from "@ant-design/icons";
+import { PlusOutlined, UserOutlined, UploadOutlined, SafetyOutlined, UserSwitchOutlined} from "@ant-design/icons";
 import "../styles/theme.css";
 import "../styles/AddUser.css";
 
